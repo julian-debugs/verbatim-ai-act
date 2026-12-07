@@ -107,7 +107,12 @@ reference belongs to the AI Act, write `gdpr Art. 9` for the GDPR.
   correction of some references and answer points.
 - The maintainer checked every entry against the legal text and is responsible for the final
   version.
-- Pass 2 is labelled without a language model and without pass 1.
+- Pass 2 was labelled without pass 1. A language model was used only to rephrase the answers
+  for correct grammar.
+- After the first agreement report, one typo in pass 2 was corrected: the references of q016
+  named the AI Act instead of the GDPR.
+- While reconciling, a language model compared both passes with the legal text, proposed a
+  resolution and wording for the differences, and the maintainer decided.
 
 ## Workflow
 
