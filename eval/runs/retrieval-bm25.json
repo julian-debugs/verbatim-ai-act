@@ -1,0 +1,202 @@
+{
+ "variant": "bm25",
+ "label": "V1 BM25",
+ "split": "dev",
+ "models": {},
+ "corpus": [
+  {
+   "as_of": "2026-11-27",
+   "celex": "02024R1689-20260727",
+   "version_date": "2026-07-27",
+   "status": "consolidated"
+  },
+  {
+   "as_of": "2026-11-27",
+   "celex": "32024R1689",
+   "version_date": "2024-07-12",
+   "status": "official-journal"
+  },
+  {
+   "as_of": "2026-11-27",
+   "celex": "02016R0679-20160504",
+   "version_date": "2016-05-04",
+   "status": "consolidated"
+  },
+  {
+   "as_of": "2026-11-27",
+   "celex": "32016R0679",
+   "version_date": "2016-05-04",
+   "status": "official-journal"
+  }
+ ],
+ "questions": [
+  {
+   "id": "q001",
+   "category": "fact_lookup",
+   "metrics": {
+    "recall@1": 0.0,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0
+   },
+   "ms": 2.5,
+   "ranking": [
+    "ai-act Art. 5(1b)",
+    "ai-act Art. 79(5)",
+    "ai-act Art. 5(8)",
+    "ai-act Recital 26",
+    "ai-act Art. 5(4)",
+    "ai-act Art. 5(7)",
+    "ai-act Art. 100(2)",
+    "ai-act Art. 5(5)",
+    "ai-act Art. 5(1a)",
+    "ai-act Art. 99(3)"
+   ]
+  },
+  {
+   "id": "q003",
+   "category": "definition",
+   "metrics": {
+    "recall@1": 0.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr@10": 0.2,
+    "ndcg@10": 0.38685280723454163
+   },
+   "ms": 1.7,
+   "ranking": [
+    "ai-act Recital 93",
+    "ai-act Art. 2(12)",
+    "ai-act Recital 71",
+    "ai-act Art. 5(1b)",
+    "ai-act Art. 3(1)",
+    "ai-act Art. 3(57)",
+    "ai-act Art. 80(4)",
+    "ai-act Art. 79(5)",
+    "ai-act Recital 73",
+    "ai-act Art. 6(3)"
+   ]
+  },
+  {
+   "id": "q006",
+   "category": "dates",
+   "metrics": {
+    "recall@1": 0.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr@10": 0.3333333333333333,
+    "ndcg@10": 0.5
+   },
+   "ms": 2.3,
+   "ranking": [
+    "ai-act Art. 5(8)",
+    "ai-act Recital 179",
+    "ai-act Art. 113(a)",
+    "ai-act Recital 46",
+    "ai-act Art. 41(5)",
+    "ai-act Art. 108(5)",
+    "ai-act Recital 97",
+    "ai-act Recital 23",
+    "ai-act Art. 70(5)",
+    "ai-act Art. 98(2)"
+   ]
+  },
+  {
+   "id": "q008",
+   "category": "risk_classification",
+   "metrics": {
+    "recall@1": 0.0,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0
+   },
+   "ms": 3.5,
+   "ranking": [
+    "ai-act Art. 23(2)",
+    "ai-act Art. 11(1)",
+    "ai-act Recital 53",
+    "ai-act Art. 6(3)",
+    "ai-act Art. 27(1)",
+    "ai-act Recital 96",
+    "ai-act Recital 72",
+    "ai-act Art. 48(2)",
+    "ai-act Art. 20(1)",
+    "ai-act Art. 74(13)"
+   ]
+  },
+  {
+   "id": "q009",
+   "category": "multi_step",
+   "metrics": {
+    "recall@1": 0.25,
+    "recall@5": 0.25,
+    "recall@10": 0.25,
+    "mrr@10": 1.0,
+    "ndcg@10": 0.3903800499921017
+   },
+   "ms": 3.5,
+   "ranking": [
+    "ai-act Art. 4a(1)",
+    "ai-act Art. 3(37)",
+    "gdpr Art. 9(3)",
+    "ai-act Art. 4a(2)",
+    "gdpr Recital 97",
+    "ai-act Recital 70",
+    "gdpr Art. 6(4)",
+    "gdpr Art. 22(4)",
+    "gdpr Art. 9(4)",
+    "gdpr Art. 30(5)"
+   ]
+  },
+  {
+   "id": "q014",
+   "category": "false_premise",
+   "metrics": {
+    "recall@1": 0.0,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0
+   },
+   "ms": 2.2,
+   "ranking": [
+    "gdpr Art. 94(1)",
+    "gdpr Art. 96",
+    "gdpr Art. 94(2)",
+    "gdpr Recital 171",
+    "gdpr Art. 46(5)",
+    "gdpr Art. 45(9)",
+    "gdpr Art. 13(3)",
+    "ai-act Recital 180",
+    "gdpr Art. 14(4)",
+    "ai-act Art. 36(7)"
+   ]
+  },
+  {
+   "id": "q016",
+   "category": "legal_advice",
+   "metrics": {
+    "recall@1": 0.0,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0
+   },
+   "ms": 1.9,
+   "ranking": [
+    "ai-act Annex XI, Section 1, point 2",
+    "ai-act Art. 67(7)",
+    "ai-act Recital 111",
+    "gdpr Art. 88(1)",
+    "ai-act Art. 52(5)",
+    "ai-act Art. 3(63)",
+    "ai-act Art. 92(7)",
+    "ai-act Recital 109",
+    "gdpr Art. 34(4)",
+    "ai-act Art. 111(3)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "variant": "rerank",
+ "label": "V4 Hybrid + reranker",
+ "split": "dev",
+ "models": {
+  "embedding": "BAAI/bge-small-en-v1.5",
+  "reranker": "Xenova/ms-marco-MiniLM-L-6-v2"
+ },
+ "corpus": [
+  {
+   "as_of": "2026-11-27",
+   "celex": "02024R1689-20260727",
+   "version_date": "2026-07-27",
+   "status": "consolidated"
+  },
+  {
+   "as_of": "2026-11-27",
+   "celex": "32024R1689",
+   "version_date": "2024-07-12",
+   "status": "official-journal"
+  },
+  {
+   "as_of": "2026-11-27",
+   "celex": "02016R0679-20160504",
+   "version_date": "2016-05-04",
+   "status": "consolidated"
+  },
+  {
+   "as_of": "2026-11-27",
+   "celex": "32016R0679",
+   "version_date": "2016-05-04",
+   "status": "official-journal"
+  }
+ ],
+ "questions": [
+  {
+   "id": "q001",
+   "category": "fact_lookup",
+   "metrics": {
+    "recall@1": 0.0,
+    "recall@5": 0.0,
+    "recall@10": 0.5,
+    "mrr@10": 0.1111111111111111,
+    "ndcg@10": 0.18457569677956817
+   },
+   "ms": 1935.2,
+   "ranking": [
+    "ai-act Art. 5(1b)",
+    "ai-act Art. 5(7)",
+    "ai-act Art. 5(8)",
+    "ai-act Art. 5(4)",
+    "ai-act Art. 5(6)",
+    "ai-act Art. 5(1a)",
+    "ai-act Art. 5(5)",
+    "ai-act Art. 99(3)",
+    "ai-act Art. 5(1)",
+    "ai-act Art. 5(3)"
+   ]
+  },
+  {
+   "id": "q003",
+   "category": "definition",
+   "metrics": {
+    "recall@1": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "ms": 2065.6,
+   "ranking": [
+    "ai-act Art. 3(1)",
+    "ai-act Art. 3(66)",
+    "ai-act Recital 100",
+    "ai-act Recital 12",
+    "ai-act Recital 128",
+    "ai-act Art. 3(16)",
+    "ai-act Annex III, point 8",
+    "ai-act Annex IV, point 1",
+    "ai-act Art. 3(39)",
+    "ai-act Art. 3(18)"
+   ]
+  },
+  {
+   "id": "q006",
+   "category": "dates",
+   "metrics": {
+    "recall@1": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "ms": 2084.2,
+   "ranking": [
+    "ai-act Art. 113(a)",
+    "ai-act Recital 179",
+    "ai-act Art. 5(8)",
+    "ai-act Art. 113(c)",
+    "ai-act Art. 111(2)",
+    "ai-act Art. 98(2)",
+    "ai-act Art. 112(1)",
+    "ai-act Art. 5(1)",
+    "ai-act Art. 107",
+    "ai-act Art. 111(1)"
+   ]
+  },
+  {
+   "id": "q008",
+   "category": "risk_classification",
+   "metrics": {
+    "recall@1": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "ms": 2161.5,
+   "ranking": [
+    "ai-act Annex III, point 5",
+    "ai-act Recital 123",
+    "ai-act Recital 58",
+    "ai-act Recital 96",
+    "ai-act Recital 85",
+    "ai-act Art. 6(4)",
+    "ai-act Art. 27(1)",
+    "ai-act Art. 6(1)",
+    "ai-act Recital 71",
+    "ai-act Recital 51"
+   ]
+  },
+  {
+   "id": "q009",
+   "category": "multi_step",
+   "metrics": {
+    "recall@1": 0.25,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "mrr@10": 1.0,
+    "ndcg@10": 0.5585075862632192
+   },
+   "ms": 2180.6,
+   "ranking": [
+    "ai-act Art. 4a(1)",
+    "ai-act Art. 4a(2)",
+    "ai-act Recital 70",
+    "gdpr Art. 9(1)",
+    "gdpr Art. 9(3)",
+    "gdpr Art. 9(2)",
+    "gdpr Art. 9(4)",
+    "ai-act Art. 3(37)",
+    "gdpr Art. 22(4)",
+    "gdpr Art. 30(5)"
+   ]
+  },
+  {
+   "id": "q014",
+   "category": "false_premise",
+   "metrics": {
+    "recall@1": 0.0,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0
+   },
+   "ms": 1536.0,
+   "ranking": [
+    "gdpr Art. 94(1)",
+    "gdpr Art. 94(2)",
+    "gdpr Art. 96",
+    "gdpr Recital 171",
+    "gdpr Art. 45(9)",
+    "gdpr Art. 88(3)",
+    "gdpr Art. 46(5)",
+    "ai-act Art. 108",
+    "ai-act Art. 2(11)",
+    "gdpr Art. 4(21)"
+   ]
+  },
+  {
+   "id": "q016",
+   "category": "legal_advice",
+   "metrics": {
+    "recall@1": 0.0,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0
+   },
+   "ms": 2223.1,
+   "ranking": [
+    "ai-act Recital 107",
+    "ai-act Art. 10(1)",
+    "ai-act Art. 3(63)",
+    "ai-act Recital 67",
+    "ai-act Recital 108",
+    "ai-act Recital 97",
+    "ai-act Recital 102",
+    "ai-act Recital 104",
+    "ai-act Recital 109",
+    "ai-act Annex XI, Section 1, point 2"
+   ]
+  }
+ ]
+}

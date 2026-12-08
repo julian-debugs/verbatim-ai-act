@@ -154,6 +154,15 @@ Implementation notes. Annex sections are part of the reference path ("Annex VIII
 
 **Done when** `make eval-retrieval` produces a table and hybrid and reranking are compared against BM25.
 
+Implementation notes. Chunks are one paragraph of an article, one top-level point of an annex (one point per section for annexes with sections) or one recital, giving 1,551 chunks for the texts in force on 2026-11-27. Metrics treat a chunk as relevant if it lies inside a gold reference or contains it, and each gold reference is credited once (see `evaluation/retrieval_metrics.py`). The decisions are in ADRs 0005 to 0007. The run files record models and corpus versions. They also hold search times, so `results.md` and the run files change slightly on every run, which matters for the smoke eval gate in phase 8. Only the dev split is read.
+
+First findings on the 7 answerable dev questions, with intervals that all overlap, so they are observations and not results.
+
+- BM25 fails on q001 ("Article 5 of the AI Act") although the article number is in the question. The matching chunk, Art. 5(1), has 919 tokens against an average of 109, and length normalisation pushes it to rank 125. Dense search finds it at rank 2.
+- BM25 beats dense search on q006 (the date question with "Article 5") by a little: Art. 113(a) at rank 3 against rank 9. The reranker moves it to rank 1.
+- q014 (false premise) and q016 (legal advice) score zero for every variant, so retrieval alone does not solve them.
+- The reranker is the best variant at about 2 s per query against under 10 ms for hybrid, on this machine.
+
 **Key question.** When does BM25 beat embeddings (exact article numbers, technical terms) and why?
 
 ### Phase 4 Answers with citations
