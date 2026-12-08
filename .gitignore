@@ -23,3 +23,6 @@ data/raw/
 # Editors / OS
 .DS_Store
 .idea/
+
+# Local cache of embeddings
+.cache/
