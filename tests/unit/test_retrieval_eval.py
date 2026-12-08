@@ -1,6 +1,14 @@
+import json
+from pathlib import Path
+
 import pytest
 
-from verbatim.evaluation.retrieval_eval import render_results, run_variant
+from verbatim.evaluation.retrieval_eval import (
+    corpus_versions,
+    render_results,
+    run_variant,
+    write_run,
+)
 from verbatim.evaluation.stats import bootstrap_ci
 from verbatim.evaluation.testset import GoldRef, Question
 from verbatim.ingestion.models import Article, Block, Document
@@ -69,3 +77,27 @@ def test_bootstrap_of_constant_values_is_a_point() -> None:
 def test_bootstrap_needs_values() -> None:
     with pytest.raises(ValueError):
         bootstrap_ci([])
+
+
+def test_run_file_records_models_and_corpus_versions(tmp_path: Path) -> None:
+    questions = [question("q1", "providers", ("Art. 2(1)",))]
+    runs = run_variant(BM25, questions, [DOC])
+    path = tmp_path / "run.json"
+    write_run(
+        path,
+        "dense",
+        "V2",
+        runs,
+        models={"embedding": "m"},
+        corpus=corpus_versions([DOC], questions),
+    )
+    data = json.loads(path.read_text())
+    assert data["models"] == {"embedding": "m"}
+    assert data["corpus"] == [
+        {
+            "as_of": "2026-11-27",
+            "celex": "x",
+            "version_date": "2026-07-27",
+            "status": "consolidated",
+        }
+    ]

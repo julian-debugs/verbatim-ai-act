@@ -2,6 +2,33 @@
  "variant": "bm25",
  "label": "V1 BM25",
  "split": "dev",
+ "models": {},
+ "corpus": [
+  {
+   "as_of": "2026-11-27",
+   "celex": "02024R1689-20260727",
+   "version_date": "2026-07-27",
+   "status": "consolidated"
+  },
+  {
+   "as_of": "2026-11-27",
+   "celex": "32024R1689",
+   "version_date": "2024-07-12",
+   "status": "official-journal"
+  },
+  {
+   "as_of": "2026-11-27",
+   "celex": "02016R0679-20160504",
+   "version_date": "2016-05-04",
+   "status": "consolidated"
+  },
+  {
+   "as_of": "2026-11-27",
+   "celex": "32016R0679",
+   "version_date": "2016-05-04",
+   "status": "official-journal"
+  }
+ ],
  "questions": [
   {
    "id": "q001",
@@ -61,7 +88,7 @@
     "mrr@10": 0.3333333333333333,
     "ndcg@10": 0.5
    },
-   "ms": 2.5,
+   "ms": 2.3,
    "ranking": [
     "ai-act Art. 5(8)",
     "ai-act Recital 179",
@@ -85,7 +112,7 @@
     "mrr@10": 0.0,
     "ndcg@10": 0.0
    },
-   "ms": 2.7,
+   "ms": 3.5,
    "ranking": [
     "ai-act Art. 23(2)",
     "ai-act Art. 11(1)",
@@ -109,7 +136,7 @@
     "mrr@10": 1.0,
     "ndcg@10": 0.3903800499921017
    },
-   "ms": 3.4,
+   "ms": 3.5,
    "ranking": [
     "ai-act Art. 4a(1)",
     "ai-act Art. 3(37)",
@@ -133,7 +160,7 @@
     "mrr@10": 0.0,
     "ndcg@10": 0.0
    },
-   "ms": 2.4,
+   "ms": 2.2,
    "ranking": [
     "gdpr Art. 94(1)",
     "gdpr Art. 96",
@@ -157,7 +184,7 @@
     "mrr@10": 0.0,
     "ndcg@10": 0.0
    },
-   "ms": 1.7,
+   "ms": 1.9,
    "ranking": [
     "ai-act Annex XI, Section 1, point 2",
     "ai-act Art. 67(7)",

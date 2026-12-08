@@ -21,9 +21,14 @@ from verbatim.evaluation.testset import Question, load_testset
 from verbatim.ingestion.models import Document, load_document
 from verbatim.retrieval.base import Retriever
 from verbatim.retrieval.bm25 import BM25
-from verbatim.retrieval.chunking import Chunk, build_chunks
+from verbatim.retrieval.chunking import Chunk, build_chunks, select_documents
 from verbatim.retrieval.dense import Dense
-from verbatim.retrieval.embedding import FastEmbedder, FastEmbedScorer
+from verbatim.retrieval.embedding import (
+    EMBEDDING_MODEL,
+    RERANKER_MODEL,
+    FastEmbedder,
+    FastEmbedScorer,
+)
 from verbatim.retrieval.hybrid import Hybrid, Reranked
 
 PROCESSED = Path("data/processed")
@@ -58,11 +63,13 @@ def _reranked(chunks: list[Chunk]) -> Retriever:
     return Reranked(_hybrid(chunks), _scorer())
 
 
-VARIANTS: dict[str, tuple[str, Factory]] = {
-    "bm25": ("V1 BM25", BM25),
-    "dense": ("V2 Dense", _dense),
-    "hybrid": ("V3 Hybrid", _hybrid),
-    "rerank": ("V4 Hybrid + reranker", _reranked),
+_EMBEDDING = {"embedding": EMBEDDING_MODEL}
+_BOTH = {**_EMBEDDING, "reranker": RERANKER_MODEL}
+VARIANTS: dict[str, tuple[str, Factory, dict[str, str]]] = {
+    "bm25": ("V1 BM25", BM25, {}),
+    "dense": ("V2 Dense", _dense, _EMBEDDING),
+    "hybrid": ("V3 Hybrid", _hybrid, _EMBEDDING),
+    "rerank": ("V4 Hybrid + reranker", _reranked, _BOTH),
 }
 
 
@@ -111,11 +118,31 @@ def _summary(runs: list[QuestionRun]) -> dict[str, tuple[float, float, float]]:
     return summary
 
 
-def write_run(path: Path, variant: str, label: str, runs: list[QuestionRun]) -> None:
+def corpus_versions(documents: list[Document], questions: list[Question]) -> list[dict[str, str]]:
+    """The texts the index was built from, for every as-of date among the answerable questions."""
+    as_of_dates = sorted({q.as_of for q in questions if q.answerable})
+    return [
+        {"as_of": as_of, "celex": d.celex, "version_date": d.version_date, "status": d.status}
+        for as_of in as_of_dates
+        for d in select_documents(documents, as_of)
+    ]
+
+
+def write_run(
+    path: Path,
+    variant: str,
+    label: str,
+    runs: list[QuestionRun],
+    *,
+    models: dict[str, str],
+    corpus: list[dict[str, str]],
+) -> None:
     data = {
         "variant": variant,
         "label": label,
         "split": "dev",
+        "models": models,
+        "corpus": corpus,
         "questions": [
             {
                 "id": r.id,
@@ -172,9 +199,12 @@ def main() -> int:
     documents = [load_document(p) for p in sorted(PROCESSED.glob("*.json"))]
     questions = load_testset(DEV)
     results: dict[str, tuple[str, list[QuestionRun]]] = {}
-    for variant, (label, factory) in VARIANTS.items():
+    corpus = corpus_versions(documents, questions)
+    for variant, (label, factory, models) in VARIANTS.items():
         runs = run_variant(factory, questions, documents)
-        write_run(RUNS / f"retrieval-{variant}.json", variant, label, runs)
+        write_run(
+            RUNS / f"retrieval-{variant}.json", variant, label, runs, models=models, corpus=corpus
+        )
         results[variant] = (label, runs)
     RESULTS.write_text(render_results(results), encoding="utf-8")
     print(f"wrote {RESULTS} and {len(results)} run files in {RUNS}")

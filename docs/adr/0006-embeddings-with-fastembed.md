@@ -24,7 +24,7 @@ in the lockfile.
 | --- | --- | --- |
 | fastembed with bge-small-en-v1.5 | Small, fast on CPU, no PyTorch, embeddings and reranker in one library | English only |
 | sentence-transformers | Largest model choice | Pulls in PyTorch (several GB), slow CI install |
-| multilingual-e5-small | Covers German | Larger vocabulary, weaker on English legal text in public benchmarks, not needed yet |
+| multilingual-e5-small | Covers German | Larger model, and German is not needed yet |
 | A hosted embedding API | No local model | Needs keys and costs, results depend on a provider |
 
 ## Consequences

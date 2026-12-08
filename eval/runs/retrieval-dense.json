@@ -2,6 +2,35 @@
  "variant": "dense",
  "label": "V2 Dense",
  "split": "dev",
+ "models": {
+  "embedding": "BAAI/bge-small-en-v1.5"
+ },
+ "corpus": [
+  {
+   "as_of": "2026-11-27",
+   "celex": "02024R1689-20260727",
+   "version_date": "2026-07-27",
+   "status": "consolidated"
+  },
+  {
+   "as_of": "2026-11-27",
+   "celex": "32024R1689",
+   "version_date": "2024-07-12",
+   "status": "official-journal"
+  },
+  {
+   "as_of": "2026-11-27",
+   "celex": "02016R0679-20160504",
+   "version_date": "2016-05-04",
+   "status": "consolidated"
+  },
+  {
+   "as_of": "2026-11-27",
+   "celex": "32016R0679",
+   "version_date": "2016-05-04",
+   "status": "official-journal"
+  }
+ ],
  "questions": [
   {
    "id": "q001",
@@ -13,7 +42,7 @@
     "mrr@10": 0.5,
     "ndcg@10": 0.38685280723454163
    },
-   "ms": 16.6,
+   "ms": 7.2,
    "ranking": [
     "ai-act Art. 5(8)",
     "ai-act Art. 5(1)",
@@ -37,7 +66,7 @@
     "mrr@10": 1.0,
     "ndcg@10": 1.0
    },
-   "ms": 7.8,
+   "ms": 4.6,
    "ranking": [
     "ai-act Art. 3(1)",
     "ai-act Recital 12",
@@ -61,7 +90,7 @@
     "mrr@10": 0.1111111111111111,
     "ndcg@10": 0.3010299956639812
    },
-   "ms": 12.3,
+   "ms": 4.9,
    "ranking": [
     "ai-act Art. 5(8)",
     "ai-act Art. 107",
@@ -85,7 +114,7 @@
     "mrr@10": 1.0,
     "ndcg@10": 1.0
    },
-   "ms": 12.6,
+   "ms": 7.7,
    "ranking": [
     "ai-act Annex III, point 5",
     "ai-act Recital 61",
@@ -109,7 +138,7 @@
     "mrr@10": 1.0,
     "ndcg@10": 0.3903800499921017
    },
-   "ms": 13.0,
+   "ms": 9.9,
    "ranking": [
     "ai-act Art. 4a(1)",
     "ai-act Art. 4a(2)",
@@ -133,7 +162,7 @@
     "mrr@10": 0.0,
     "ndcg@10": 0.0
    },
-   "ms": 8.9,
+   "ms": 6.7,
    "ranking": [
     "gdpr Art. 94(1)",
     "ai-act Art. 78(2)",
@@ -157,7 +186,7 @@
     "mrr@10": 0.0,
     "ndcg@10": 0.0
    },
-   "ms": 8.3,
+   "ms": 5.1,
    "ranking": [
     "ai-act Recital 107",
     "ai-act Art. 10(3)",

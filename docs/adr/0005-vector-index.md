@@ -5,8 +5,9 @@
 
 ## Context
 
-The plan names Qdrant in Docker, with pgvector as an alternative. The corpus has about 1,000
-chunks per act and the embeddings are computed once. Phase 3 only measures retrieval quality
+The plan names Qdrant in Docker, with pgvector as an alternative. The corpus has 1,551 chunks
+(959 for the AI Act, 592 for the GDPR, counted for the texts in force on 2026-11-27) and the
+embeddings are computed once. Phase 3 only measures retrieval quality
 on a handful of dev questions. Pull requests run in CI without Docker services. Phase 7 starts
 the service stack with Compose.
 
