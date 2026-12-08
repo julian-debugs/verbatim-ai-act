@@ -27,7 +27,7 @@ Answers need a language model, by default a local [Ollama](https://ollama.com) s
 ```bash
 ollama pull qwen3.5:4b
 make ask Q='What is an AI system?'   # answer with checked citations
-make answers                         # the dev questions, replayed from the cache if unchanged
+make answers                         # the dev questions, cached answers are reused
 ```
 
 ## Architecture

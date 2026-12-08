@@ -178,7 +178,7 @@ First findings on the 7 answerable dev questions, with intervals that all overla
 
 **Done when** the 8 dev questions run through and a deliberately manipulated citation is rejected by the validator. The test split stays closed until the final results.
 
-Implementation notes. The pipeline is search (V4, 8 chunks), a draft of statements with quotes, then the validator. A statement stays if at least one of its quotes is word for word in the cited provision. Whitespace, quotation marks, dashes and a leading point label may differ. The assistant abstains if the model sees no basis, no statement survives or the output is unreadable. There is no threshold on search scores yet, because 8 questions cannot calibrate one. Model access is described in ADR 0008. Only the local model has been run.
+Implementation notes. The pipeline is search (V4, 8 chunks), a draft of statements with quotes, then the validator. A statement stays if at least one of its quotes is word for word in the cited provision. Whitespace, quotation marks, dashes and a leading point label may differ. The assistant abstains if the model sees no basis, no statement survives or the output is unreadable. There is no threshold on search scores yet, because 8 questions cannot calibrate one. Model access is described in ADR 0008. Only the local model has been run. Replay from the cache has been checked on one machine only. The cache key contains the retrieved text, so a different ranking on another platform would miss it, which matters for the smoke eval in phase 8.
 
 First observations on the dev run (`eval/runs/answers-dev.json`), one run of a small local model, not results.
 
