@@ -9,8 +9,10 @@ results.
 
 import json
 import sys
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 
 from verbatim.evaluation.retrieval_metrics import score_question
@@ -20,6 +22,9 @@ from verbatim.ingestion.models import Document, load_document
 from verbatim.retrieval.base import Retriever
 from verbatim.retrieval.bm25 import BM25
 from verbatim.retrieval.chunking import Chunk, build_chunks
+from verbatim.retrieval.dense import Dense
+from verbatim.retrieval.embedding import FastEmbedder, FastEmbedScorer
+from verbatim.retrieval.hybrid import Hybrid, Reranked
 
 PROCESSED = Path("data/processed")
 DEV = Path("eval/testset/dev.jsonl")
@@ -29,8 +34,35 @@ TOP = 10  # depth of the stored rankings and of MRR and nDCG
 RECALL_AT = (1, 5, 10)
 
 Factory = Callable[[list[Chunk]], Retriever]
+
+
+@cache
+def _embedder() -> FastEmbedder:
+    return FastEmbedder()
+
+
+@cache
+def _scorer() -> FastEmbedScorer:
+    return FastEmbedScorer()
+
+
+def _dense(chunks: list[Chunk]) -> Retriever:
+    return Dense(chunks, _embedder())
+
+
+def _hybrid(chunks: list[Chunk]) -> Retriever:
+    return Hybrid([BM25(chunks), _dense(chunks)])
+
+
+def _reranked(chunks: list[Chunk]) -> Retriever:
+    return Reranked(_hybrid(chunks), _scorer())
+
+
 VARIANTS: dict[str, tuple[str, Factory]] = {
     "bm25": ("V1 BM25", BM25),
+    "dense": ("V2 Dense", _dense),
+    "hybrid": ("V3 Hybrid", _hybrid),
+    "rerank": ("V4 Hybrid + reranker", _reranked),
 }
 
 
@@ -40,6 +72,7 @@ class QuestionRun:
     category: str
     ranking: list[str]
     metrics: dict[str, float]
+    milliseconds: float
 
 
 def _metric_names() -> list[str]:
@@ -57,12 +90,14 @@ def run_variant(
             continue  # no gold references, nothing to measure
         if q.as_of not in retrievers:
             retrievers[q.as_of] = factory(build_chunks(docs, q.as_of))
+        start = time.perf_counter()
         ranked = [r.chunk for r in retrievers[q.as_of].search(q.question, TOP)]
+        milliseconds = (time.perf_counter() - start) * 1000
         metrics = {f"recall@{k}": score_question(ranked, q.gold_refs, k).recall for k in RECALL_AT}
         full = score_question(ranked, q.gold_refs, TOP)
         metrics[f"mrr@{TOP}"] = full.reciprocal_rank
         metrics[f"ndcg@{TOP}"] = full.ndcg
-        runs.append(QuestionRun(q.id, q.category, [c.id for c in ranked], metrics))
+        runs.append(QuestionRun(q.id, q.category, [c.id for c in ranked], metrics, milliseconds))
     return runs
 
 
@@ -82,7 +117,13 @@ def write_run(path: Path, variant: str, label: str, runs: list[QuestionRun]) -> 
         "label": label,
         "split": "dev",
         "questions": [
-            {"id": r.id, "category": r.category, "metrics": r.metrics, "ranking": r.ranking}
+            {
+                "id": r.id,
+                "category": r.category,
+                "metrics": r.metrics,
+                "ms": round(r.milliseconds, 1),
+                "ranking": r.ranking,
+            }
             for r in runs
         ],
     }
@@ -102,15 +143,17 @@ def render_results(results: dict[str, tuple[str, list[QuestionRun]]]) -> str:
         "",
         f"{n} answerable questions. Each cell is the mean with a 95 percent bootstrap interval.",
         "With this few questions the intervals are wide and differences between variants are "
-        "not reliable.",
+        "not reliable. The last column is the median search time per query on this machine, "
+        "without building the index.",
         "",
-        "| Variant | " + " | ".join(names) + " |",
-        "| --- |" + " --- |" * len(names),
+        "| Variant | " + " | ".join(names) + " | ms/query |",
+        "| --- |" + " --- |" * (len(names) + 1),
     ]
     for label, runs in results.values():
         summary = _summary(runs)
         cells = [f"{m:.2f} [{lo:.2f}, {hi:.2f}]" for m, lo, hi in (summary[x] for x in names)]
-        lines.append(f"| {label} | " + " | ".join(cells) + " |")
+        median = sorted(r.milliseconds for r in runs)[len(runs) // 2]
+        lines.append(f"| {label} | " + " | ".join(cells) + f" | {median:.0f} |")
     lines += ["", "## Per question", ""]
     for label, runs in results.values():
         lines += [f"### {label}", "", "| Question | Category | " + " | ".join(names) + " |"]

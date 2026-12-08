@@ -19,6 +19,7 @@ Requires [uv](https://docs.astral.sh/uv/).
 git clone https://github.com/jkopz/verbatim-ai-act.git && cd verbatim-ai-act
 make install   # creates .venv from uv.lock and installs git hooks
 make test      # lint, type check, tests
+make eval-retrieval   # compare the search variants on the dev split, writes docs/results.md
 ```
 
 ## Architecture
@@ -30,7 +31,12 @@ make test      # lint, type check, tests
 The gold test set is created before the system exists. It is labelled twice and split into dev and
 test. Part of the labels were drafted with a language model, as recorded in the guide. See the [labelling guide](eval/testset/labeling-guide.md).
 
-*Metrics, judge and its calibration are coming in phase 6.*
+Retrieval is measured deterministically against the gold references (recall@k, MRR and nDCG,
+with bootstrap intervals) for BM25, dense, hybrid and reranked search. The current numbers are
+in [docs/results.md](docs/results.md). They come from only 7 answerable dev questions, so the
+intervals are wide and the ranking of the variants is a first impression and not a finding.
+
+*Answer metrics, judge and its calibration are coming in phase 6.*
 
 ## Error analysis and limits
 
@@ -48,6 +54,9 @@ Architecture decision records live in [docs/adr](docs/adr):
 - [0002 Python tooling](docs/adr/0002-python-tooling.md)
 - [0003 Corpus version](docs/adr/0003-corpus-version.md)
 - [0004 HTML parser](docs/adr/0004-html-parser.md)
+- [0005 In-memory vector index](docs/adr/0005-vector-index.md)
+- [0006 Embeddings with fastembed](docs/adr/0006-embeddings-with-fastembed.md)
+- [0007 Reranker](docs/adr/0007-reranker.md)
 
 ## Licence and data sources
 
