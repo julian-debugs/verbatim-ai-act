@@ -1,6 +1,6 @@
 # verbatim-ai-act
 
-[![CI](https://github.com/jkopz/verbatim-ai-act/actions/workflows/ci.yml/badge.svg)](https://github.com/jkopz/verbatim-ai-act/actions/workflows/ci.yml)
+[![CI](https://github.com/julian-debugs/verbatim-ai-act/actions/workflows/ci.yml/badge.svg)](https://github.com/julian-debugs/verbatim-ai-act/actions/workflows/ci.yml)
 
 An EU AI Act and GDPR assistant that proves every citation.
 
@@ -16,15 +16,27 @@ An EU AI Act and GDPR assistant that proves every citation.
 Requires [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/jkopz/verbatim-ai-act.git && cd verbatim-ai-act
+git clone https://github.com/julian-debugs/verbatim-ai-act.git && cd verbatim-ai-act
 make install   # creates .venv from uv.lock and installs git hooks
 make test      # lint, type check, tests
 make eval-retrieval   # compare the search variants on the dev split, writes docs/results.md
 ```
 
+Answers need a language model, by default a local [Ollama](https://ollama.com) server:
+
+```bash
+ollama pull qwen3.5:4b
+make ask Q='What is an AI system?'   # answer with checked citations
+make answers                         # the dev questions, cached answers are reused
+```
+
 ## Architecture
 
-*Coming in phase 4. See [docs/plan.md](docs/plan.md) for the target design.*
+A question goes through search (hybrid with reranker), a language model that drafts statements
+with quotes, and a validator that keeps a statement only if at least one quote appears word for
+word in the cited provision. If nothing passes, the assistant abstains. The validator proves that
+a quote is in the law, not that it supports the statement. See [docs/plan.md](docs/plan.md) for
+the target design.
 
 ## How the evaluation works
 
@@ -57,6 +69,7 @@ Architecture decision records live in [docs/adr](docs/adr):
 - [0005 In-memory vector index](docs/adr/0005-vector-index.md)
 - [0006 Embeddings with fastembed](docs/adr/0006-embeddings-with-fastembed.md)
 - [0007 Reranker](docs/adr/0007-reranker.md)
+- [0008 Language model access](docs/adr/0008-llm-access.md)
 
 ## Licence and data sources
 

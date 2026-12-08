@@ -1,0 +1,6 @@
+{
+ "content": "{\n  \"answerable\": false,\n  \"statements\": []\n}",
+ "provider": "ollama",
+ "model": "qwen3.5:4b",
+ "finish_reason": "stop"
+}
