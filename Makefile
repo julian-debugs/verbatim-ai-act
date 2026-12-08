@@ -1,5 +1,5 @@
 .PHONY: install lint format typecheck unit test fetch corpus \
-	check-testset lookup label pass2-template agreement split eval-retrieval
+	check-testset lookup label pass2-template agreement split eval-retrieval ask answers
 
 install: ## Create .venv from uv.lock and install git hooks
 	uv sync --locked
@@ -53,3 +53,10 @@ split: ## Split the reconciled set into dev.jsonl and test.jsonl (runs once)
 # --- Retrieval evaluation ----------------------------------------------------------------------
 eval-retrieval: ## Run the retrieval variants on the dev split, write eval/runs and docs/results.md
 	uv run python -m verbatim.evaluation.retrieval_eval
+
+# --- Answers (needs a model, by default a local Ollama server, see ADR 0008) --------------------
+ask: ## Answer one question with checked citations: make ask Q='What is an AI system?' [AS_OF=...]
+	uv run python -m verbatim.answering.cli ask "$$Q" $(if $(AS_OF),--as-of $(AS_OF))
+
+answers: ## Answer the dev questions, write eval/runs/answers-dev.json
+	uv run python -m verbatim.answering.cli run
