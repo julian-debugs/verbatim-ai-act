@@ -176,7 +176,15 @@ First findings on the 7 answerable dev questions, with intervals that all overla
 5. Citation validator. The quote must appear verbatim in the named article and the reference must exist.
 6. An abstention rule when retrieval finds nothing solid.
 
-**Done when** all 16 questions run through and a deliberately manipulated citation is rejected by the validator.
+**Done when** the 8 dev questions run through and a deliberately manipulated citation is rejected by the validator. The test split stays closed until the final results.
+
+Implementation notes. The pipeline is search (V4, 8 chunks), a draft of statements with quotes, then the validator. A statement stays if at least one of its quotes is word for word in the cited provision. Whitespace, quotation marks, dashes and a leading point label may differ. The assistant abstains if the model sees no basis, no statement survives or the output is unreadable. There is no threshold on search scores yet, because 8 questions cannot calibrate one. Model access is described in ADR 0008. Only the local model has been run.
+
+First observations on the dev run (`eval/runs/answers-dev.json`), one run of a small local model, not results.
+
+- 41 of 43 proposed citations pass. An earlier run had more rejections, mostly because the model copied point labels such as "(1)(a)" into quotes, which the validator now drops.
+- A passing citation does not make a correct answer. For q001 the search does not return Art. 5(1), and the model presents conditions from other paragraphs of Article 5 as prohibitions, each with a real quote. The list of prohibited practices is missing.
+- q011 (not answerable) is correctly refused. q014 and q016 are also refused although they are answerable, and their gold passages were not retrieved.
 
 **Key question.** Why is the citation validator more reliable than a second language model as a checker?
 
