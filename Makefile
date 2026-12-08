@@ -1,5 +1,5 @@
 .PHONY: install lint format typecheck unit test fetch corpus \
-	check-testset lookup label pass2-template agreement split
+	check-testset lookup label pass2-template agreement split eval-retrieval
 
 install: ## Create .venv from uv.lock and install git hooks
 	uv sync --locked
@@ -49,3 +49,7 @@ agreement: ## Measure agreement between pass 1 and pass 2
 
 split: ## Split the reconciled set into dev.jsonl and test.jsonl (runs once)
 	$(EVAL) split $(LABELING)/reconciled.jsonl $(TESTSET)
+
+# --- Retrieval evaluation ----------------------------------------------------------------------
+eval-retrieval: ## Run the retrieval variants on the dev split, write eval/runs and docs/results.md
+	uv run python -m verbatim.evaluation.retrieval_eval
