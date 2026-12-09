@@ -202,6 +202,22 @@ First observations on the dev run (`eval/runs/answers-dev.json`), one run of a s
 
 **Done when** the agent beats the RAG baseline on multi-step and date questions, or the evaluation shows why it does not. That is a result too.
 
+Implementation notes. The agent is a small state machine without a framework (ADR 0010). The model picks each step as JSON under a fixed schema, at most 6 tool calls, then a separate step writes the answer, which goes through the validator of phase 4. `check_date` reads a hand-written table of the clauses of Article 113, checked by tests against the corpus, for the text before and after the Digital Omnibus. `classify_risk` is a model call over Article 5(1), Article 6, Annex III and Article 50 and returns a class only with a verified quote. The comparison uses the cited references only (`evaluation/answer_metrics.py`): citation recall and precision against the gold references, and whether the question was refused or answered correctly. Whether the statements are right is not measured before the judge of phase 6. A whole article cited as one reference counts for everything below it, as it does for the validator. Each agent run is a single run, the three repetitions planned for the agent follow in phase 6 with the larger test set.
+
+Results on the 8 dev questions, `eval/runs/agent-dev.json` (one run of a small local model, an observation and not a result).
+
+| | Plain pipeline | Agent |
+| --- | --- | --- |
+| Citation recall (mean over 7 answerable) | 0.54 | 0.50 |
+| Citation precision | 0.56 | 0.62 |
+| Abstention right | 6 of 8 | 6 of 8 |
+
+- The agent does not beat the plain pipeline overall. It does better on the multi-step question q009 (recall 0.25 to 1.00, precision 0.67 to 0.60) and on the date question q006 (precision 0.50 to 1.00, recall 1.00 for both).
+- The date answer is still incomplete. `check_date` returned 2 February 2025 for most of Article 5 and 2 December 2026 for the new prohibitions, and the answer names only the second.
+- Three questions end at the step limit: q008, q011 and q014. On q011 the agent repeats the same search four times, which is refused each time. On q008 it first fills the wrong field of the tool, then gets the right class from `classify_risk` (high risk, with the quote from Annex III) and keeps searching instead of finishing. The two refusals on q011 and q014 are counted as abstentions, but on q011 the agent got there by the step limit and not by a decision.
+- On q016 the baseline refuses and the agent answers with passages of the AI Act that do not concern the question. Neither cites the GDPR basis, so recall is 0 for both.
+- The weak points are the small model's handling of the loop (repeats, wrong fields, no end) and not the tools. A stronger model, or a rule that ends the loop once a tool has answered, would be the next thing to try. Both are left for later so that this run stays as it was.
+
 **Key question.** Which questions benefit from tools and which only get slower and more expensive?
 
 ### Phase 6 Expand the evaluation
