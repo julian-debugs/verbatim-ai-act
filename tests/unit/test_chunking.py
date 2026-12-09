@@ -1,5 +1,24 @@
-from verbatim.ingestion.models import Annex, Article, Block, Document, Recital
-from verbatim.retrieval.chunking import build_chunks, chunk_document, select_documents
+from pathlib import Path
+
+from verbatim.ingestion.models import Annex, Article, Block, Document, Recital, load_document
+from verbatim.retrieval.chunking import (
+    MAX_WORDS,
+    Chunk,
+    build_chunks,
+    chunk_document,
+    select_documents,
+)
+
+# Chunks over the limit that have no deeper level to split at: several paragraphs share one
+# path, so the data cannot tell them apart. Measured on the texts in force on 2026-11-27.
+UNSPLITTABLE = {
+    "ai-act Art. 26(10)",
+    "ai-act Art. 43(3)",
+    *(f"ai-act Art. 75a(4)({letter})" for letter in "abcde"),
+    "ai-act Annex I, Section A",
+    "ai-act Annex I, Section B",
+    *(f"ai-act Annex VII, point 4({letter})" for letter in "abc"),
+}
 
 
 def _doc(status: str, date: str, *, act: str = "ai-act", **parts: tuple[object, ...]) -> Document:
@@ -109,3 +128,91 @@ def test_build_chunks_takes_articles_from_consolidated_and_recitals_from_journal
     chunks = build_chunks([consolidated, journal], "2026-11-27")
     assert [c.ref for c in chunks] == ["Art. 5", "Art. 5(1)", "Art. 5(2)", "Recital 1"]
     assert chunks[-1].text == "yes"
+
+
+# --- Splitting long chunks -----------------------------------------------------------------
+
+WORDS = "one two three four five six"  # six words
+
+
+def _long_article(*blocks: Block) -> Article:
+    return Article("7", "Long", None, None, None, None, blocks)
+
+
+def _cut(article: Article, max_words: int) -> list[Chunk]:
+    doc = _doc("consolidated", "2026-07-27", articles=(article,))
+    return chunk_document(doc, max_words=max_words)
+
+
+def test_a_long_paragraph_is_split_at_its_points_and_keeps_the_lead_in() -> None:
+    article = _long_article(
+        Block(("1",), "Lead-in:"),
+        Block(("1", "a"), WORDS),
+        Block(("1", "b"), WORDS),
+    )
+    chunks = _cut(article, max_words=15)
+    assert [c.ref for c in chunks] == ["Art. 7(1)(a)", "Art. 7(1)(b)"]
+    assert chunks[1].text == f"(1) Lead-in:\n(1)(b) {WORDS}"
+    assert all(c.context == chunks[0].context for c in chunks)
+
+
+def test_a_paragraph_within_the_limit_stays_whole() -> None:
+    article = _long_article(Block(("1",), "Lead-in:"), Block(("1", "a"), WORDS))
+    assert [c.ref for c in _cut(article, max_words=100)] == ["Art. 7(1)"]
+
+
+def test_the_limit_counts_the_context_too() -> None:
+    article = _long_article(Block(("1",), "Lead-in:"), Block(("1", "a"), WORDS))
+    # "AI Act, Article 7 Long" adds 5 words to the 8 words of the text.
+    assert [c.ref for c in _cut(article, max_words=12)] == ["Art. 7(1)(a)"]
+
+
+def test_splitting_goes_down_until_the_parts_fit() -> None:
+    article = _long_article(
+        Block(("1",), "Lead-in:"),
+        Block(("1", "a"), "Point:"),
+        Block(("1", "a", "i"), WORDS),
+        Block(("1", "a", "ii"), WORDS),
+        Block(("1", "b"), "short"),
+    )
+    chunks = _cut(article, max_words=19)
+    assert [c.ref for c in chunks] == ["Art. 7(1)(a)(i)", "Art. 7(1)(a)(ii)", "Art. 7(1)(b)"]
+    assert chunks[0].text == f"(1) Lead-in:\n(1)(a) Point:\n(1)(a)(i) {WORDS}"
+
+
+def test_text_without_a_deeper_level_is_not_split() -> None:
+    article = _long_article(Block(("1",), WORDS * 5))
+    assert [c.ref for c in _cut(article, max_words=10)] == ["Art. 7(1)"]
+
+
+def test_an_annex_point_is_split_inside_its_section() -> None:
+    annex = Annex(
+        "IX",
+        "Long",
+        (
+            Block(("Section A", "1"), "Lead-in:"),
+            Block(("Section A", "1", "a"), WORDS),
+            Block(("Section A", "1", "b"), WORDS),
+        ),
+    )
+    doc = _doc("consolidated", "2026-07-27", annexes=(annex,))
+    chunks = chunk_document(doc, max_words=15)
+    assert [c.ref for c in chunks] == [
+        "Annex IX, Section A, point 1(a)",
+        "Annex IX, Section A, point 1(b)",
+    ]
+
+
+def test_a_recital_is_never_split() -> None:
+    doc = _doc("official-journal", "2024-07-12", recitals=(Recital("7", WORDS * 20),))
+    assert [c.ref for c in chunk_document(doc, max_words=10)] == ["Recital 7"]
+
+
+def test_the_real_corpus_has_unique_chunk_ids_and_no_splittable_chunk_over_the_limit() -> None:
+    documents = [load_document(p) for p in sorted(Path("data/processed").glob("*.json"))]
+    chunks = build_chunks(documents, "2026-11-27")
+    ids = [c.id for c in chunks]
+    assert len(ids) == len(set(ids))
+    too_long = [c for c in chunks if len(c.index_text.split()) > MAX_WORDS]
+    # What remains is text with no deeper level, and the recitals (ADR 0009).
+    assert {c.id for c in too_long if "Recital" not in c.ref} <= UNSPLITTABLE

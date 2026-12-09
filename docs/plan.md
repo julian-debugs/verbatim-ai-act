@@ -154,14 +154,14 @@ Implementation notes. Annex sections are part of the reference path ("Annex VIII
 
 **Done when** `make eval-retrieval` produces a table and hybrid and reranking are compared against BM25.
 
-Implementation notes. Chunks are one paragraph of an article, one top-level point of an annex (one point per section for annexes with sections) or one recital, giving 1,551 chunks for the texts in force on 2026-11-27. Metrics treat a chunk as relevant if it lies inside a gold reference or contains it, and each gold reference is credited once (see `evaluation/retrieval_metrics.py`). The decisions are in ADRs 0005 to 0007. The run files record models and corpus versions. They also hold search times, so `results.md` and the run files change slightly on every run, which matters for the smoke eval gate in phase 8. Only the dev split is read.
+Implementation notes. Chunks are one paragraph of an article, one top-level point of an annex (one point per section for annexes with sections) or one recital, giving 1,551 chunks for the texts in force on 2026-11-27. Chunks of more than 350 words are split at the next structural level (ADR 0009, 1,711 chunks), because the search models cut off everything after 512 tokens. Metrics treat a chunk as relevant if it lies inside a gold reference or contains it, and each gold reference is credited once (see `evaluation/retrieval_metrics.py`). The decisions are in ADRs 0005 to 0007 and 0009. The run files record models and corpus versions. They also hold search times, so `results.md` and the run files change slightly on every run, which matters for the smoke eval gate in phase 8. Only the dev split is read.
 
 First findings on the 7 answerable dev questions, with intervals that all overlap, so they are observations and not results.
 
-- BM25 fails on q001 ("Article 5 of the AI Act") although the article number is in the question. The matching chunk, Art. 5(1), has 919 tokens against an average of 109, and length normalisation pushes it to rank 125. Dense search finds it at rank 2.
+- BM25 failed on q001 ("Article 5 of the AI Act") although the article number is in the question. The matching chunk, Art. 5(1), had 919 tokens against an average of 109, and length normalisation pushed it to rank 125. Dense search found it at rank 2, although the model saw only 44 percent of it. After splitting the chunk (ADR 0009) BM25 finds parts of it, and the reranked variant moves from an MRR of 0.11 to 0.50 on this question. The other six questions do not change.
 - BM25 beats dense search on q006 (the date question with "Article 5") by a little: Art. 113(a) at rank 3 against rank 9. The reranker moves it to rank 1.
 - q014 (false premise) and q016 (legal advice) score zero for every variant, so retrieval alone does not solve them.
-- The reranker is the best variant at about 2 s per query against under 10 ms for hybrid, on this machine.
+- The reranker is the best variant at about 1.6 s per query against under 10 ms for hybrid, on this machine.
 
 **Key question.** When does BM25 beat embeddings (exact article numbers, technical terms) and why?
 
@@ -182,8 +182,8 @@ Implementation notes. The pipeline is search (V4, 8 chunks), a draft of statemen
 
 First observations on the dev run (`eval/runs/answers-dev.json`), one run of a small local model, not results.
 
-- 41 of 43 proposed citations pass. An earlier run had more rejections, mostly because the model copied point labels such as "(1)(a)" into quotes, which the validator now drops.
-- A passing citation does not make a correct answer. For q001 the search does not return Art. 5(1), and the model presents conditions from other paragraphs of Article 5 as prohibitions, each with a real quote. The list of prohibited practices is missing.
+- 21 of 23 proposed citations pass (this is the run after splitting long chunks, ADR 0009). Earlier runs had more rejections, mostly because the model copied point labels such as "(1)(a)" into quotes, which the validator now drops.
+- A passing citation does not make a correct answer. For q001 the search now returns the parts of Art. 5(1) and the answer names four real prohibitions, but not the other four, and it presents Art. 5(8) as a prohibition although that paragraph only keeps other Union law unaffected. Before the split the answer listed only conditions from other paragraphs of Article 5. An enumeration of eight parts does not fit into the best few chunks.
 - q011 (not answerable) is correctly refused. q014 and q016 are also refused although they are answerable, and their gold passages were not retrieved.
 
 **Key question.** Why is the citation validator more reliable than a second language model as a checker?
