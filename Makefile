@@ -1,5 +1,5 @@
 .PHONY: install lint format typecheck unit test fetch corpus \
-	check-testset lookup label pass2-template agreement split eval-retrieval ask answers
+	check-testset lookup label pass2-template agreement split eval-retrieval ask answers ask-agent agent-eval
 
 install: ## Create .venv from uv.lock and install git hooks
 	uv sync --locked
@@ -60,3 +60,9 @@ ask: ## Answer one question with checked citations: make ask Q='What is an AI sy
 
 answers: ## Answer the dev questions, write eval/runs/answers-dev.json
 	uv run python -m verbatim.answering.cli run
+
+ask-agent: ## Answer one question with the agent: make ask-agent Q='When do the prohibitions apply?' [AS_OF=...]
+	uv run python -m verbatim.agent.cli ask "$$Q" $(if $(AS_OF),--as-of $(AS_OF))
+
+agent-eval: ## Run the agent on the dev questions and compare it with the plain pipeline
+	uv run python -m verbatim.agent.cli run
