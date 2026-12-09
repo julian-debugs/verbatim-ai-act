@@ -1,0 +1,6 @@
+{
+ "content": "{\n  \"tool\": \"finish\"\n,\n  \"query\": \"legal status as of 2026-11-27\"\n,\n  \"act\": \"any\"\n,\n  \"ref\": \"\"\n,\n  \"description\": \"\"\n}",
+ "provider": "ollama",
+ "model": "qwen3.5:4b",
+ "finish_reason": "stop"
+}

@@ -1,0 +1,6 @@
+{
+ "content": "{\n  \"tool\": \"search_law\",\n  \"query\": \"Article 10 AI Act bias detection special categories data\",\n  \"act\": \"ai-act\",\n  \"ref\": \"none\"\n,\n  \"description\": \"none\"\n}",
+ "provider": "ollama",
+ "model": "qwen3.5:4b",
+ "finish_reason": "stop"
+}

@@ -1,0 +1,6 @@
+{
+ "content": "{\n  \"tool\": \"get_article\",\n  \"query\": \"lawful basis for processing personal data\",\n  \"act\": \"ai-act\"\n,\n  \"ref\": \"Art. 6\"\n,\n  \"description\": \"\"\n}",
+ "provider": "ollama",
+ "model": "qwen3.5:4b",
+ "finish_reason": "stop"
+}

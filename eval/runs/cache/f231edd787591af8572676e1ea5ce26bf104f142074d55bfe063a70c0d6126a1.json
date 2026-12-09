@@ -1,0 +1,6 @@
+{
+ "content": "{\n  \"tool\": \"check_date\",\n  \"query\": \"Annex III\",\n  \"act\": \"ai-act\",\n  \"ref\": \"Art. 6(2)\"\n,\n  \"description\": \"\"\n}",
+ "provider": "ollama",
+ "model": "qwen3.5:4b",
+ "finish_reason": "stop"
+}
