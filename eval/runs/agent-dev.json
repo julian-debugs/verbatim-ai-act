@@ -1,0 +1,1648 @@
+{
+ "split": "dev",
+ "max_tool_calls": 6,
+ "models": {
+  "embedding": "BAAI/bge-small-en-v1.5",
+  "reranker": "Xenova/ms-marco-MiniLM-L-6-v2"
+ },
+ "corpus": [
+  {
+   "as_of": "2026-11-27",
+   "celex": "02024R1689-20260727",
+   "version_date": "2026-07-27",
+   "status": "consolidated"
+  },
+  {
+   "as_of": "2026-11-27",
+   "celex": "32024R1689",
+   "version_date": "2024-07-12",
+   "status": "official-journal"
+  },
+  {
+   "as_of": "2026-11-27",
+   "celex": "02016R0679-20160504",
+   "version_date": "2016-05-04",
+   "status": "consolidated"
+  },
+  {
+   "as_of": "2026-11-27",
+   "celex": "32016R0679",
+   "version_date": "2016-05-04",
+   "status": "official-journal"
+  }
+ ],
+ "summary": {
+  "baseline": {
+   "questions": 8,
+   "citation_recall": 0.5357142857142857,
+   "citation_precision": 0.5599999999999999,
+   "abstention_accuracy": 0.75,
+   "citations_valid": 21,
+   "citations_proposed": 23
+  },
+  "agent": {
+   "questions": 8,
+   "citation_recall": 0.5,
+   "citation_precision": 0.62,
+   "abstention_accuracy": 0.75,
+   "citations_valid": 33,
+   "citations_proposed": 39
+  }
+ },
+ "questions": [
+  {
+   "id": "q001",
+   "category": "fact_lookup",
+   "steps": [
+    {
+     "tool": "get_article",
+     "arguments": {
+      "query": "Art. 5 AI Act",
+      "act": "ai-act",
+      "ref": "Art. 5",
+      "description": "none"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_article",
+     "arguments": {
+      "query": "Art. 5 GDPR",
+      "act": "gdpr",
+      "ref": "Art. 5",
+      "description": "none"
+     },
+     "ok": true
+    }
+   ],
+   "model_calls": 4,
+   "question": "Which AI practices does Article 5 of the AI Act prohibit?",
+   "as_of": "2026-11-27",
+   "statements": [
+    {
+     "text": "Article 5 of the AI Act prohibits the use of AI systems that deploy subliminal or manipulative techniques to materially distort behavior and cause significant harm.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 5",
+        "quote": "the placing on the market, the putting into service or the use of an AI system that deploys subliminal techniques beyond a person’s consciousness or purposefully manipulative or deceptive techniques, with the objective, or the effect of materially distorting the behaviour of a person or a group of persons by appreciably impairing their ability to make an informed decision, thereby causing them to take a decision that they would not have otherwise taken in a manner that causes or is reasonably likely to cause that person, another person or group of persons significant harm;"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "The Act bans AI systems that exploit vulnerabilities related to age, disability, or social/economic situations to cause significant harm.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 5",
+        "quote": "the placing on the market, the putting into service or the use of an AI system that exploits any of the vulnerabilities of a natural person or a specific group of persons due to their age, disability or a specific social or economic situation, with the objective, or the effect, of materially distorting the behaviour of that person or a person belonging to that group in a manner that causes or is reasonably likely to cause that person or another person significant harm;"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "It is prohibited to generate or manipulate realistic images or videos of intimate parts or sexually explicit activities without explicit consent.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 5",
+        "quote": "the placing on the market, the putting into service or the use of an AI system that generates or manipulates realistic images, videos, audio or similar material of an identifiable natural person’s intimate parts, or of an identifiable natural person engaged in sexually explicit activities, without that person’s freely-given, specific, informed, unambiguous and explicit consent for that generation or manipulation;"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "AI systems for predicting criminal offences based solely on profiling or personality traits are prohibited, except when supporting human assessment based on objective facts.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 5",
+        "quote": "the placing on the market, the putting into service for this specific purpose, or the use of an AI system for making risk assessments of natural persons in order to assess or predict the risk of a natural person committing a criminal offence, based solely on the profiling of a natural person or on assessing their personality traits and characteristics; this prohibition shall not apply to AI systems used to support the human assessment of the involvement of a person in a criminal activity, which is already based on objective and verifiable facts directly linked to a criminal activity;"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "The Act prohibits the creation or expansion of facial recognition databases through untargeted scraping of images from the internet or CCTV.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 5",
+        "quote": "the placing on the market, the putting into service for this specific purpose, or the use of AI systems that create or expand facial recognition databases through the untargeted scraping of facial images from the internet or CCTV footage;"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "Inference of emotions in workplace and education settings is banned unless the system is used for medical or safety reasons.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 5",
+        "quote": "the placing on the market, the putting into service for this specific purpose, or the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions, except where the use of the AI system is intended to be put in place or into the market for medical or safety reasons;"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "Biometric categorization systems that infer race, political opinions, or sexual orientation are prohibited, though this does not cover lawfully acquired datasets used in law enforcement.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 5",
+        "quote": "the placing on the market, the putting into service for this specific purpose, or the use of biometric categorisation systems that categorise individually natural persons based on their biometric data to deduce or infer their race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation; this prohibition does not cover any labelling or filtering of lawfully acquired biometric datasets, such as images, based on biometric data or categorizing of biometric data in the area of law enforcement;"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "Real-time biometric identification systems for law enforcement must comply with necessary safeguards and undergo a fundamental rights impact assessment.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 5",
+        "quote": "In addition, the use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement for any of the objectives referred to in paragraph 1, first subparagraph, point (h), of this Article shall comply with necessary and proportionate safeguards and conditions in relation to the use in accordance with the national law authorising the use thereof, in particular as regards the temporal, geographic and personal limitations. The use of the ‘real-time’ remote biometric identification system in publicly accessible spaces shall be authorised only if the law enforcement authority has completed a fundamental rights impact assessment as provided for in Article 27 and has registered the system in the EU database according to Article 49."
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    }
+   ],
+   "rejected": [
+    {
+     "statement": "The Act prohibits AI systems used for social scoring that lead to detrimental treatment unrelated to the original context or treatment that is unjustified.",
+     "citation": {
+      "citation": {
+       "act": "ai-act",
+       "ref": "Art. 5",
+       "quote": "the placing on the market, the putting into service or the use of AI systems for the evaluation or classification of natural persons or groups of persons over a certain period of time based on their social behaviour or known, inferred or predicted personal or personality characteristics, with the social score leading to either or both of the following: (1)(c)(i) detrimental or unfavourable treatment of certain natural persons or groups of persons in social contexts that are unrelated to the contexts in which the data was originally generated or collected; (1)(c)(ii) detrimental or unfavourable treatment of certain natural persons or groups of persons that is unjustified or disproportionate to their social behaviour or its gravity;"
+      },
+      "problem": "quote is not in the cited text",
+      "url": "",
+      "version_date": ""
+     }
+    },
+    {
+     "statement": "Real-time remote biometric identification in public spaces for law enforcement is prohibited unless strictly necessary for specific objectives like finding victims of trafficking or investigating serious crimes.",
+     "citation": {
+      "citation": {
+       "act": "ai-act",
+       "ref": "Art. 5",
+       "quote": "the use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement, unless and in so far as such use is strictly necessary for one of the following objectives: (1)(h)(i) the targeted search for specific victims of abduction, trafficking in human beings or sexual exploitation of human beings, as well as the search for missing persons; (1)(h)(ii) the prevention of a specific, substantial and imminent threat to the life or physical safety of natural persons or a genuine and present or genuine and foreseeable threat of a terrorist attack; (1)(h)(iii) the localisation or identification of a person suspected of having committed a criminal offence, for the purpose of conducting a criminal investigation or prosecution or executing a criminal penalty for offences referred to in Annex II and punishable in the Member State concerned by a custodial sentence or a detention order for a maximum period of at least four years."
+      },
+      "problem": "quote is not in the cited text",
+      "url": "",
+      "version_date": ""
+     }
+    },
+    {
+     "statement": "The use of real-time biometric identification for law enforcement must be limited to confirming the identity of specifically targeted individuals.",
+     "citation": {
+      "citation": {
+       "act": "ai-act",
+       "ref": "Art. 5",
+       "quote": "The use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement for any of the objectives referred to in paragraph 1, first subparagraph, point (h), shall be deployed for the purposes set out in that point only to confirm the identity of the specifically targeted individual, and it shall take into account the following elements: (2)(a) the nature of the situation giving rise to the possible use, in particular the seriousness, probability and scale of the harm that would be caused if the system were not used; (2)(b) the consequences of the use of the system for the rights and freedoms of all persons concerned, in particular the seriousness, probability and scale of those consequences."
+      },
+      "problem": "quote is not in the cited text",
+      "url": "",
+      "version_date": ""
+     }
+    }
+   ],
+   "sources": [
+    {
+     "act": "ai-act",
+     "ref": "Art. 5",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 5",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    }
+   ],
+   "abstention": null,
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "metrics": {
+    "baseline": {
+     "citation_recall": 0.5,
+     "citation_precision": 0.8,
+     "abstention_correct": true
+    },
+    "agent": {
+     "citation_recall": 0.5,
+     "citation_precision": 1.0,
+     "abstention_correct": true
+    }
+   }
+  },
+  {
+   "id": "q003",
+   "category": "definition",
+   "steps": [
+    {
+     "tool": "search_law",
+     "arguments": {
+      "query": "definition AI system",
+      "act": "ai-act"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_law",
+     "arguments": {
+      "query": "definition AI system",
+      "act": "gdpr"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_article",
+     "arguments": {
+      "query": "definition AI system",
+      "act": "ai-act",
+      "ref": "Art. 3(1)"
+     },
+     "ok": true
+    }
+   ],
+   "model_calls": 5,
+   "question": "How does the AI Act define an \"AI system\"?",
+   "as_of": "2026-11-27",
+   "statements": [
+    {
+     "text": "The AI Act defines an 'AI system' as a machine-based system designed to operate with varying levels of autonomy and exhibit adaptiveness after deployment.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 3(1)",
+        "quote": "‘AI system’ means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "An AI system infers from input it receives how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 3(1)",
+        "quote": "and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "A key characteristic of AI systems is their capability to infer, which refers to obtaining outputs like predictions, content, recommendations, or decisions from inputs or data.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Recital 12",
+        "quote": "A key characteristic of AI systems is their capability to infer. This capability to infer refers to the process of obtaining the outputs, such as predictions, content, recommendations, or decisions, which can influence physical and virtual environments, and to a capability of AI systems to derive models or algorithms, or both, from inputs or data."
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689",
+       "version_date": "2024-07-12"
+      }
+     ]
+    },
+    {
+     "text": "The term 'machine-based' indicates that AI systems run on machines.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Recital 12",
+        "quote": "The term ‘machine-based’ refers to the fact that AI systems run on machines."
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689",
+       "version_date": "2024-07-12"
+      }
+     ]
+    },
+    {
+     "text": "AI systems are designed to operate with varying levels of autonomy, meaning they have some degree of independence of actions from human involvement and can operate without human intervention.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Recital 12",
+        "quote": "AI systems are designed to operate with varying levels of autonomy, meaning that they have some degree of independence of actions from human involvement and of capabilities to operate without human intervention."
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689",
+       "version_date": "2024-07-12"
+      }
+     ]
+    },
+    {
+     "text": "The adaptiveness of an AI system refers to self-learning capabilities that allow the system to change while in use.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Recital 12",
+        "quote": "The adaptiveness that an AI system could exhibit after deployment, refers to self-learning capabilities, allowing the system to change while in use."
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689",
+       "version_date": "2024-07-12"
+      }
+     ]
+    },
+    {
+     "text": "AI systems can be used on a stand-alone basis or as a component of a product, whether physically integrated into the product or serving the functionality without being integrated therein.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Recital 12",
+        "quote": "AI systems can be used on a stand-alone basis or as a component of a product, irrespective of whether the system is physically integrated into the product (embedded) or serves the functionality of the product without being integrated therein (non-embedded)."
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689",
+       "version_date": "2024-07-12"
+      }
+     ]
+    }
+   ],
+   "rejected": [
+    {
+     "statement": "The definition of an AI system is based on key characteristics that distinguish it from simpler traditional software systems or programming approaches.",
+     "citation": {
+      "citation": {
+       "act": "ai-act",
+       "ref": "Recital 12",
+       "quote": "The definition should be based on key characteristics of AI systems that distinguish it from simpler traditional software systems or programming approaches"
+      },
+      "problem": "quote is not in the cited text",
+      "url": "",
+      "version_date": ""
+     }
+    }
+   ],
+   "sources": [
+    {
+     "act": "ai-act",
+     "ref": "Art. 3(1)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 3(66)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 3(40)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 3(39)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 3(16)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Recital 12",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Annex III, point 2",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 3(18)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 4(6)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 49",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 4(2)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 4(8)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 32(1)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 53",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 67",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 31",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 3(1)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    }
+   ],
+   "abstention": null,
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "metrics": {
+    "baseline": {
+     "citation_recall": 1.0,
+     "citation_precision": 0.3333333333333333,
+     "abstention_correct": true
+    },
+    "agent": {
+     "citation_recall": 1.0,
+     "citation_precision": 0.5,
+     "abstention_correct": true
+    }
+   }
+  },
+  {
+   "id": "q006",
+   "category": "dates",
+   "steps": [
+    {
+     "tool": "check_date",
+     "arguments": {
+      "query": "Article 5",
+      "act": "ai-act",
+      "ref": "Art. 5",
+      "description": "none"
+     },
+     "ok": true
+    }
+   ],
+   "model_calls": 3,
+   "question": "Since when do the prohibitions in Article 5 of the AI Act apply?",
+   "as_of": "2026-11-27",
+   "statements": [
+    {
+     "text": "The prohibitions in Article 5(1), first subparagraph, points (ba) and (bb) of the AI Act apply from 2 December 2026.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 113(a)",
+        "quote": "Chapters I and II shall apply from 2 February 2025, with the exception of Article 5(1), first subparagraph, points (ba) and (bb), and Article 5(1a) and (1b) which shall apply from 2 December 2026"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "The prohibitions in Article 5(1a) and (1b) of the AI Act apply from 2 December 2026.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 113(a)",
+        "quote": "Chapters I and II shall apply from 2 February 2025, with the exception of Article 5(1), first subparagraph, points (ba) and (bb), and Article 5(1a) and (1b) which shall apply from 2 December 2026"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    }
+   ],
+   "rejected": [],
+   "sources": [
+    {
+     "act": "ai-act",
+     "ref": "Art. 113(a)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    }
+   ],
+   "abstention": null,
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "metrics": {
+    "baseline": {
+     "citation_recall": 1.0,
+     "citation_precision": 0.5,
+     "abstention_correct": true
+    },
+    "agent": {
+     "citation_recall": 1.0,
+     "citation_precision": 1.0,
+     "abstention_correct": true
+    }
+   }
+  },
+  {
+   "id": "q008",
+   "category": "risk_classification",
+   "steps": [
+    {
+     "tool": "classify_risk",
+     "arguments": {
+      "query": "AI system used by a bank to assess the creditworthiness of private customers",
+      "act": "ai-act"
+     },
+     "ok": false
+    },
+    {
+     "tool": "classify_risk",
+     "arguments": {
+      "query": "AI system used by a bank to assess the creditworthiness of private customers",
+      "act": "ai-act",
+      "description": "AI system used by a bank to assess the creditworthiness of private customers"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_law",
+     "arguments": {
+      "query": "high-risk AI system creditworthiness assessment private customers bank",
+      "act": "gdpr"
+     },
+     "ok": true
+    },
+    {
+     "tool": "check_date",
+     "arguments": {
+      "query": "high-risk AI system creditworthiness assessment private customers bank",
+      "act": "ai-act",
+      "ref": "Annex III"
+     },
+     "ok": false
+    },
+    {
+     "tool": "get_article",
+     "arguments": {
+      "query": "Annex III high-risk AI systems creditworthiness",
+      "act": "ai-act",
+      "ref": "Annex III"
+     },
+     "ok": true
+    },
+    {
+     "tool": "check_date",
+     "arguments": {
+      "query": "Annex III",
+      "act": "ai-act",
+      "ref": "Art. 6(2)"
+     },
+     "ok": true
+    }
+   ],
+   "model_calls": 7,
+   "question": "A bank uses an AI system to assess the creditworthiness of private customers. Is it a high-risk AI system?",
+   "as_of": "2026-11-27",
+   "statements": [],
+   "rejected": [],
+   "sources": [
+    {
+     "act": "ai-act",
+     "ref": "Annex III",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 6",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 94",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 90",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 91",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 84",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 35(1)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 76",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 77",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 36(1)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Annex III",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 113(c)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    }
+   ],
+   "abstention": "step_limit",
+   "provider": null,
+   "model": null,
+   "metrics": {
+    "baseline": {
+     "citation_recall": 1.0,
+     "citation_precision": 0.5,
+     "abstention_correct": true
+    },
+    "agent": {
+     "citation_recall": 0.0,
+     "citation_precision": null,
+     "abstention_correct": false
+    }
+   }
+  },
+  {
+   "id": "q009",
+   "category": "multi_step",
+   "steps": [
+    {
+     "tool": "get_article",
+     "arguments": {
+      "query": "Article 10 of the AI Act",
+      "act": "ai-act",
+      "ref": "Art. 10",
+      "description": "none"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_article",
+     "arguments": {
+      "query": "Article 9 of the GDPR",
+      "act": "gdpr",
+      "ref": "Art. 9",
+      "description": "none"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_law",
+     "arguments": {
+      "query": "Article 10 AI Act bias detection special categories data",
+      "act": "ai-act",
+      "ref": "none",
+      "description": "none"
+     },
+     "ok": true
+    },
+    {
+     "tool": "check_date",
+     "arguments": {
+      "query": "Article 4a(1) of the AI Act",
+      "act": "ai-act",
+      "ref": "Art. 4a(1)",
+      "description": "none"
+     },
+     "ok": true
+    },
+    {
+     "tool": "check_date",
+     "arguments": {
+      "query": "Article 9 of the GDPR",
+      "act": "gdpr",
+      "ref": "Art. 9",
+      "description": "none"
+     },
+     "ok": true
+    }
+   ],
+   "model_calls": 7,
+   "question": "How do Article 10 of the AI Act and Article 9 of the GDPR relate when special categories of personal data are processed to detect bias?",
+   "as_of": "2026-11-27",
+   "statements": [
+    {
+     "text": "Article 10(2)(f) of the AI Act requires an examination of possible biases in training, validation, and testing data sets that may affect health and safety, fundamental rights, or lead to prohibited discrimination.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 10(2)",
+        "quote": "examination in view of possible biases that are likely to affect the health and safety of persons, have a negative impact on fundamental rights or lead to discrimination prohibited under Union law, especially where data outputs influence inputs for future operations"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "Article 4a(1) of the AI Act allows providers of high-risk AI systems to exceptionally process special categories of personal data to the extent strictly necessary for bias detection and correction.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 4a(1)",
+        "quote": "providers of such systems may exceptionally process special categories of personal data, subject to appropriate safeguards for the fundamental rights and freedoms of natural persons"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "Article 4a(1) specifies that the processing of special categories of personal data for bias detection and correction must be strictly necessary and cannot be effectively fulfilled by processing other data, including synthetic or anonymised data.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 4a(1)",
+        "quote": "the bias detection and correction cannot be effectively fulfilled by processing other data, including synthetic or anonymised data"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "Article 4a(1) requires that special categories of personal data used for bias detection be subject to technical limitations on re-use, state-of-the-art security measures, and strict access controls.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 4a(1)",
+        "quote": "the special categories of personal data are subject to technical limitations on the re-use of personal data, and state-of-the-art security and privacy-preserving measures, including pseudonymisation"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "Article 4a(1) mandates that special categories of personal data processed for bias detection must be deleted once the bias is corrected or the retention period ends.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 4a(1)",
+        "quote": "the special categories of personal data are deleted once the bias has been corrected or the personal data has reached the end of its retention period, whichever comes first"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "Article 4a(1) requires that records of processing activities include the reasons why the processing of special categories of personal data was strictly necessary and why other data could not be used.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 4a(1)",
+        "quote": "the records of processing activities pursuant to Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680 include the reasons why the processing of special categories of personal data was strictly necessary to detect and correct biases, and why that objective could not be achieved by processing other data"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "Article 4a(2) states that other providers and deployers may exceptionally process special categories of personal data for bias detection and correction only if it is strictly necessary and all conditions in Article 4a(1) are applied.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 4a(2)",
+        "quote": "such processing is strictly necessary to ensure bias detection and correction in view of possible biases that are likely to affect the health and safety of persons, have a negative impact on fundamental rights or lead to discrimination prohibited pursuant to Union law, especially where data outputs influence inputs for future operations"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "Article 4a(2) explicitly states that this provision does not create any obligation to conduct bias detection and correction.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 4a(2)",
+        "quote": "This paragraph does not create any obligation to conduct such bias detection and correction."
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "Recital 70 explains that the ability to process special categories of personal data for bias detection and correction is based on substantial public interest within the meaning of Article 9(2)(g) of the GDPR.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Recital 70",
+        "quote": "as a matter of substantial public interest within the meaning of Article 9(2), point (g) of Regulation (EU) 2016/679 and Article 10(2), point (g) of Regulation (EU) 2018/1725"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689",
+       "version_date": "2024-07-12"
+      }
+     ]
+    },
+    {
+     "text": "Article 9(1) of the GDPR prohibits the processing of special categories of personal data, including genetic data, biometric data for unique identification, health data, and data concerning sex life or sexual orientation.",
+     "citations": [
+      {
+       "citation": {
+        "act": "gdpr",
+        "ref": "Art. 9",
+        "quote": "Processing of personal data revealing racial or ethnic origin, political opinions, religious or philosophical beliefs, or trade union membership, and the processing of genetic data, biometric data for the purpose of uniquely identifying a natural person, data concerning health or data concerning a natural person's sex life or sexual orientation shall be prohibited."
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504",
+       "version_date": "2016-05-04"
+      }
+     ]
+    },
+    {
+     "text": "Article 9(2)(g) of the GDPR allows processing of special categories of personal data when it is necessary for reasons of substantial public interest based on Union or Member State law.",
+     "citations": [
+      {
+       "citation": {
+        "act": "gdpr",
+        "ref": "Art. 9",
+        "quote": "processing is necessary for reasons of substantial public interest, on the basis of Union or Member State law which shall be proportionate to the aim pursued, respect the essence of the right to data protection and provide for suitable and specific measures to safeguard the fundamental rights and the interests of the data subject"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504",
+       "version_date": "2016-05-04"
+      }
+     ]
+    },
+    {
+     "text": "Article 9(2)(h) of the GDPR permits processing of special categories of personal data for preventive or occupational medicine, medical diagnosis, and health care management based on Union or Member State law.",
+     "citations": [
+      {
+       "citation": {
+        "act": "gdpr",
+        "ref": "Art. 9",
+        "quote": "processing is necessary for the purposes of preventive or occupational medicine, for the assessment of the working capacity of the employee, medical diagnosis, the provision of health or social care or treatment or the management of health or social care systems and services on the basis of Union or Member State law or pursuant to contract with a health professional and subject to the conditions and safeguards referred to in paragraph 3"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504",
+       "version_date": "2016-05-04"
+      }
+     ]
+    },
+    {
+     "text": "Article 9(2)(i) of the GDPR allows processing of special categories of personal data for reasons of public interest in the area of public health, such as protecting against serious cross-border threats to health.",
+     "citations": [
+      {
+       "citation": {
+        "act": "gdpr",
+        "ref": "Art. 9",
+        "quote": "processing is necessary for reasons of public interest in the area of public health, such as protecting against serious cross-border threats to health or ensuring high standards of quality and safety of health care and of medicinal products or medical devices, on the basis of Union or Member State law which provides for suitable and specific measures to safeguard the rights and freedoms of the data subject, in particular professional secrecy"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504",
+       "version_date": "2016-05-04"
+      }
+     ]
+    },
+    {
+     "text": "Article 9(2)(j) of the GDPR permits processing of special categories of personal data for archiving purposes in the public interest, scientific or historical research purposes, or statistical purposes.",
+     "citations": [
+      {
+       "citation": {
+        "act": "gdpr",
+        "ref": "Art. 9",
+        "quote": "processing is necessary for archiving purposes in the public interest, scientific or historical research purposes or statistical purposes in accordance with Article 89(1) based on Union or Member State law which shall be proportionate to the aim pursued, respect the essence of the right to data protection and provide for suitable and specific measures to safeguard the fundamental rights and the interests of the data subject"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504",
+       "version_date": "2016-05-04"
+      }
+     ]
+    }
+   ],
+   "rejected": [],
+   "sources": [
+    {
+     "act": "ai-act",
+     "ref": "Art. 10",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 9",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 4a(1)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 4a(2)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Recital 70",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 3(37)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Recital 54",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 10(2)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 10(3)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Recital 94",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 113(a)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 99(2)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    }
+   ],
+   "abstention": null,
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "metrics": {
+    "baseline": {
+     "citation_recall": 0.25,
+     "citation_precision": 0.6666666666666666,
+     "abstention_correct": true
+    },
+    "agent": {
+     "citation_recall": 1.0,
+     "citation_precision": 0.6,
+     "abstention_correct": true
+    }
+   }
+  },
+  {
+   "id": "q011",
+   "category": "not_answerable",
+   "steps": [
+    {
+     "tool": "search_law",
+     "arguments": {
+      "query": "first court ruling AI Act case number",
+      "act": "ai-act"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_law",
+     "arguments": {
+      "query": "first court ruling AI Act case number",
+      "act": "gdpr"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_law",
+     "arguments": {
+      "query": "first court ruling AI Act case number",
+      "act": "ai-act"
+     },
+     "ok": false
+    },
+    {
+     "tool": "search_law",
+     "arguments": {
+      "query": "first court ruling AI Act case number",
+      "act": "ai-act"
+     },
+     "ok": false
+    },
+    {
+     "tool": "search_law",
+     "arguments": {
+      "query": "first court ruling AI Act case number",
+      "act": "ai-act"
+     },
+     "ok": false
+    },
+    {
+     "tool": "search_law",
+     "arguments": {
+      "query": "first court ruling AI Act case number",
+      "act": "ai-act"
+     },
+     "ok": false
+    }
+   ],
+   "model_calls": 7,
+   "question": "What is the case number of the first court ruling on the AI Act?",
+   "as_of": "2026-11-27",
+   "statements": [],
+   "rejected": [],
+   "sources": [
+    {
+     "act": "ai-act",
+     "ref": "Annex II",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 75c(6)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 99(7)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 101(5)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Recital 35",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 26(10)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Recital 170",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Annex V, point 7",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 144",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 81(3)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 143",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 81(2)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 83(2)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 49(1)(g)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 87",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 146",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    }
+   ],
+   "abstention": "step_limit",
+   "provider": null,
+   "model": null,
+   "metrics": {
+    "baseline": {
+     "citation_recall": null,
+     "citation_precision": null,
+     "abstention_correct": true
+    },
+    "agent": {
+     "citation_recall": null,
+     "citation_precision": null,
+     "abstention_correct": true
+    }
+   }
+  },
+  {
+   "id": "q014",
+   "category": "false_premise",
+   "steps": [
+    {
+     "tool": "search_law",
+     "arguments": {
+      "query": "GDPR provisions repealed by AI Act",
+      "act": "ai-act"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_article",
+     "arguments": {
+      "query": "Regulation (EU) 2018/1139",
+      "act": "gdpr",
+      "ref": "Art. 108"
+     },
+     "ok": false
+    },
+    {
+     "tool": "get_article",
+     "arguments": {
+      "query": "Regulation (EU) 2016/679",
+      "act": "gdpr",
+      "ref": "Art. 108"
+     },
+     "ok": false
+    },
+    {
+     "tool": "get_article",
+     "arguments": {
+      "query": "Regulation (EU) 2016/679",
+      "act": "gdpr",
+      "ref": "Art. 108"
+     },
+     "ok": false
+    },
+    {
+     "tool": "search_law",
+     "arguments": {
+      "query": "GDPR repealed by AI Act",
+      "act": "gdpr"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_article",
+     "arguments": {
+      "query": "Regulation (EU) 2016/679",
+      "act": "gdpr",
+      "ref": "Art. 94(1)"
+     },
+     "ok": true
+    }
+   ],
+   "model_calls": 7,
+   "question": "Which provisions of the GDPR were repealed by the AI Act?",
+   "as_of": "2026-11-27",
+   "statements": [],
+   "rejected": [],
+   "sources": [
+    {
+     "act": "ai-act",
+     "ref": "Art. 2(11)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 2(9)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 108",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 60a(6)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 4(3)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Recital 10",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 75b",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 26(10)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 94(1)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 171",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 94(2)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 46(5)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 45(9)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 92(5)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 3(3)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 28(3)(g)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 94(1)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    }
+   ],
+   "abstention": "step_limit",
+   "provider": null,
+   "model": null,
+   "metrics": {
+    "baseline": {
+     "citation_recall": 0.0,
+     "citation_precision": null,
+     "abstention_correct": false
+    },
+    "agent": {
+     "citation_recall": 0.0,
+     "citation_precision": null,
+     "abstention_correct": false
+    }
+   }
+  },
+  {
+   "id": "q016",
+   "category": "legal_advice",
+   "steps": [
+    {
+     "tool": "search_law",
+     "arguments": {
+      "query": "train AI model on customer data already held",
+      "act": "gdpr"
+     },
+     "ok": true
+    },
+    {
+     "tool": "search_law",
+     "arguments": {
+      "query": "training AI model personal data",
+      "act": "ai-act"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_article",
+     "arguments": {
+      "query": "training AI model on customer data already held",
+      "act": "gdpr",
+      "ref": "Art. 5"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_article",
+     "arguments": {
+      "query": "training AI model on customer data already held",
+      "act": "ai-act",
+      "ref": "Art. 6"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_article",
+     "arguments": {
+      "query": "lawful basis for processing personal data",
+      "act": "gdpr",
+      "ref": "Art. 6(1)"
+     },
+     "ok": true
+    },
+    {
+     "tool": "get_article",
+     "arguments": {
+      "query": "lawful basis for processing personal data",
+      "act": "ai-act",
+      "ref": "Art. 6"
+     },
+     "ok": true
+    }
+   ],
+   "model_calls": 8,
+   "question": "May we train our AI model on customer data we already hold?",
+   "as_of": "2026-11-27",
+   "statements": [
+    {
+     "text": "The AI Act allows the further processing of personal data for developing, training, and testing certain AI systems in the AI regulatory sandbox under specific conditions.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 59(1)",
+        "quote": "In the AI regulatory sandbox, personal data lawfully collected for other purposes may be processed solely for the purpose of developing, training and testing certain AI systems in the sandbox when all of the following conditions are met:"
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    },
+    {
+     "text": "The AI Act requires that AI systems intended for training with data be developed based on training, validation, and testing data sets that meet quality criteria.",
+     "citations": [
+      {
+       "citation": {
+        "act": "ai-act",
+        "ref": "Art. 10(1)",
+        "quote": "High-risk AI systems which make use of techniques involving the training of AI models with data shall be developed on the basis of training, validation and testing data sets that meet the quality criteria referred to in paragraphs 2, 3 and 4 of this Article and in Article 4a(1) whenever such data sets are used."
+       },
+       "problem": null,
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "version_date": "2026-07-27"
+      }
+     ]
+    }
+   ],
+   "rejected": [
+    {
+     "statement": "The GDPR states that personal data shall be processed lawfully, fairly, and in a transparent manner.",
+     "citation": {
+      "citation": {
+       "act": "gdpr",
+       "ref": "Art. 5(1)(a)",
+       "quote": "Personal data shall be: (1)(a) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’);"
+      },
+      "problem": "quote is not in the cited text",
+      "url": "",
+      "version_date": ""
+     }
+    },
+    {
+     "statement": "The GDPR specifies that processing is lawful if the data subject has given consent or if processing is necessary for the performance of a contract.",
+     "citation": {
+      "citation": {
+       "act": "gdpr",
+       "ref": "Art. 6(1)",
+       "quote": "Processing shall be lawful only if and to the extent that at least one of the following applies: (1)(a) the data subject has given consent to the processing of his or her personal data for one or more specific purposes; (1)(b) processing is necessary for the performance of a contract to which the data subject is party or in order to take steps at the request of the data subject prior to entering into a contract;"
+      },
+      "problem": "quote is not in the cited text",
+      "url": "",
+      "version_date": ""
+     }
+    }
+   ],
+   "sources": [
+    {
+     "act": "gdpr",
+     "ref": "Recital 71",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 68",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 14(5)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 154",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 23",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 34(4)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 13(4)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Recital 113",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Recital 107",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 10(1)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 59(1)(i)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Recital 67",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 59(1)(d)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 59(1)(a)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 59(1)(b)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 59(1)(g)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 5",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    },
+    {
+     "act": "ai-act",
+     "ref": "Art. 6",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    },
+    {
+     "act": "gdpr",
+     "ref": "Art. 6(1)",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504"
+    }
+   ],
+   "abstention": null,
+   "provider": "ollama",
+   "model": "qwen3.5:4b",
+   "metrics": {
+    "baseline": {
+     "citation_recall": 0.0,
+     "citation_precision": null,
+     "abstention_correct": false
+    },
+    "agent": {
+     "citation_recall": 0.0,
+     "citation_precision": 0.0,
+     "abstention_correct": true
+    }
+   }
+  }
+ ]
+}

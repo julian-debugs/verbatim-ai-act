@@ -1,0 +1,6 @@
+{
+ "content": "{\n  \"tool\": \"get_article\",\n  \"query\": \"Annex III high-risk AI systems creditworthiness\",\n  \"act\": \"ai-act\",\n  \"ref\": \"Annex III\"\n,\n  \"description\": \"\"\n}",
+ "provider": "ollama",
+ "model": "qwen3.5:4b",
+ "finish_reason": "stop"
+}

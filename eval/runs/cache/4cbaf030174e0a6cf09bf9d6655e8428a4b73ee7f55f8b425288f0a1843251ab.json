@@ -1,0 +1,6 @@
+{
+ "content": "{\n  \"tool\": \"check_date\",\n  \"query\": \"Article 4a(1) of the AI Act\",\n  \"act\": \"ai-act\",\n  \"ref\": \"Art. 4a(1)\"\n,\n  \"description\": \"none\"\n}",
+ "provider": "ollama",
+ "model": "qwen3.5:4b",
+ "finish_reason": "stop"
+}

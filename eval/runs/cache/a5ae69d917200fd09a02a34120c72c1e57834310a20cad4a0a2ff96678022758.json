@@ -1,0 +1,6 @@
+{
+ "content": "{\n  \"tool\": \"classify_risk\",\n  \"query\": \"AI system used by a bank to assess the creditworthiness of private customers\",\n  \"act\": \"ai-act\"\n,\n  \"ref\": \"\"\n,\n  \"description\": \"\"\n}",
+ "provider": "ollama",
+ "model": "qwen3.5:4b",
+ "finish_reason": "stop"
+}

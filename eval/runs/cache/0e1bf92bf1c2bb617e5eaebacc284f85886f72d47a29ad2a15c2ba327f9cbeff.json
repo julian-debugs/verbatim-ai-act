@@ -1,0 +1,6 @@
+{
+ "content": "{\n  \"tool\": \"get_article\",\n  \"query\": \"Article 10 of the AI Act\",\n  \"act\": \"ai-act\",\n  \"ref\": \"Art. 10\"\n,\n  \"description\": \"none\"\n}",
+ "provider": "ollama",
+ "model": "qwen3.5:4b",
+ "finish_reason": "stop"
+}

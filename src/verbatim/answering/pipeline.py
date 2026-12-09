@@ -10,6 +10,7 @@ from verbatim.answering.prompt import build_messages
 from verbatim.evaluation.testset import Corpus, GoldRef
 from verbatim.llm.client import Completion, Messages
 from verbatim.retrieval.base import Retriever
+from verbatim.retrieval.chunking import Chunk
 from verbatim.validation.citations import CheckedCitation, check_citation
 from verbatim.validation.schema import ANSWER_SCHEMA, InvalidAnswerError, parse_draft
 
@@ -23,6 +24,7 @@ ABSTENTIONS = {
     "model_abstained": "The passages found give no basis for an answer.",
     "no_valid_citation": "No statement had a citation that matches the legal text.",
     "invalid_output": "The model did not return a readable answer.",
+    "step_limit": "The agent used all its steps without reaching an answer.",
     "cut_off": "The answer of the model exceeded the length limit.",
 }
 
@@ -62,17 +64,33 @@ class Answer:
     model: str | None
 
 
+def source_refs(chunks: list[Chunk], corpus: Corpus, as_of: str) -> tuple[SourceRef, ...]:
+    return tuple(
+        SourceRef(c.act, c.ref, corpus.lookup(GoldRef(c.act, c.ref), as_of).url) for c in chunks
+    )
+
+
 def answer_question(
     question: str, as_of: str, retriever: Retriever, model: Model, corpus: Corpus
 ) -> Answer:
     chunks = [r.chunk for r in retriever.search(question, SOURCES)]
-    sources = tuple(
-        SourceRef(c.act, c.ref, corpus.lookup(GoldRef(c.act, c.ref), as_of).url) for c in chunks
-    )
+    return finish_answer(question, as_of, chunks, model, corpus)
+
+
+def finish_answer(
+    question: str,
+    as_of: str,
+    chunks: list[Chunk],
+    model: Model,
+    corpus: Corpus,
+    notes: tuple[str, ...] = (),
+) -> Answer:
+    """Let the model draft statements from `chunks` and keep what the validator accepts."""
+    sources = source_refs(chunks, corpus, as_of)
     if not chunks:
         return Answer(question, as_of, (), (), sources, "no_sources", None, None)
 
-    completion = model.complete(build_messages(question, as_of, chunks), ANSWER_SCHEMA)
+    completion = model.complete(build_messages(question, as_of, chunks, notes), ANSWER_SCHEMA)
     statements: list[CheckedStatement] = []
     rejected: list[Rejection] = []
     abstention: str | None = None

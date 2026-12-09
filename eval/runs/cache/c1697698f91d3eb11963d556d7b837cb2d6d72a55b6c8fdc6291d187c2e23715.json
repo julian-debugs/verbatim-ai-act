@@ -1,0 +1,6 @@
+{
+ "content": "{\n  \"tool\": \"search_law\",\n  \"query\": \"definition AI system\",\n  \"act\": \"gdpr\"\n,\n  \"ref\": \"\"\n,\n  \"description\": \"\"\n}",
+ "provider": "ollama",
+ "model": "qwen3.5:4b",
+ "finish_reason": "stop"
+}

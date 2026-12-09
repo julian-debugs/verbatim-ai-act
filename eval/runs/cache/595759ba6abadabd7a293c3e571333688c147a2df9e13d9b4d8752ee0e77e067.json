@@ -1,0 +1,6 @@
+{
+ "content": "{\n  \"risk_class\": \"high_risk\",\n  \"statements\": [\n    {\n      \"text\": \"The use case falls under the category of creditworthiness assessment for natural persons.\",\n      \"citations\": [\n        {\n          \"act\": \"ai-act\",\n          \"ref\": \"Annex III\",\n          \"quote\": \"(5)(b) AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score, with the exception of AI systems used for the purpose of detecting financial fraud;\"\n        }\n      ]\n    },\n    {\n      \"text\": \"This system is classified as high-risk because it is listed in Annex III, which defines the scope of high-risk AI systems under Article 6(2).\",\n      \"citations\": [\n        {\n          \"act\": \"ai-act\",\n          \"ref\": \"Art. 6\",\n          \"quote\": \"(2) In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk.\"\n        }\n      ]\n    }\n  ]\n}",
+ "provider": "ollama",
+ "model": "qwen3.5:4b",
+ "finish_reason": "stop"
+}

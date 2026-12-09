@@ -17,9 +17,16 @@ Return JSON with "answerable" and "statements".
 """
 
 
-def build_messages(question: str, as_of: str, chunks: list[Chunk]) -> Messages:
+def build_messages(
+    question: str, as_of: str, chunks: list[Chunk], notes: tuple[str, ...] = ()
+) -> Messages:
     sources = "\n\n".join(
         f'<source act="{c.act}" ref="{c.ref}">\n{c.context}\n{c.text}\n</source>' for c in chunks
     )
-    user = f"{sources}\n\nLegal status as of: {as_of}\nQuestion: {question}"
+    tool_notes = ""
+    if notes:
+        tool_notes = "\n\nNotes from the tools (not sources, do not quote them):\n" + "\n".join(
+            f"- {note}" for note in notes
+        )
+    user = f"{sources}{tool_notes}\n\nLegal status as of: {as_of}\nQuestion: {question}"
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]

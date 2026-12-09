@@ -28,6 +28,8 @@ Answers need a language model, by default a local [Ollama](https://ollama.com) s
 ollama pull qwen3.5:4b
 make ask Q='What is an AI system?'   # answer with checked citations
 make answers                         # the dev questions, cached answers are reused
+make ask-agent Q='Since when do the prohibitions in Article 5 apply?'   # the agent with tools
+make agent-eval                      # the agent on the dev questions, compared with the pipeline
 ```
 
 ## Architecture
@@ -35,8 +37,13 @@ make answers                         # the dev questions, cached answers are reu
 A question goes through search (hybrid with reranker), a language model that drafts statements
 with quotes, and a validator that keeps a statement only if at least one quote appears word for
 word in the cited provision. If nothing passes, the assistant abstains. The validator proves that
-a quote is in the law, not that it supports the statement. See [docs/plan.md](docs/plan.md) for
-the target design.
+a quote is in the law, not that it supports the statement.
+
+The agent adds four tools in front of the same validator: search, the exact text of a provision,
+the application dates of a provision (a table checked against Article 113, before and after the
+Digital Omnibus) and a risk class with verified quotes. It stops after six tool calls. On the dev
+questions it does not yet beat the plain pipeline, see the notes on phase 5 in
+[docs/plan.md](docs/plan.md), which also holds the target design.
 
 ## How the evaluation works
 
@@ -70,6 +77,8 @@ Architecture decision records live in [docs/adr](docs/adr):
 - [0006 Embeddings with fastembed](docs/adr/0006-embeddings-with-fastembed.md)
 - [0007 Reranker](docs/adr/0007-reranker.md)
 - [0008 Language model access](docs/adr/0008-llm-access.md)
+- [0009 Chunk size](docs/adr/0009-chunk-size.md)
+- [0010 Agent as a state machine](docs/adr/0010-agent-state-machine.md)
 
 ## Licence and data sources
 
