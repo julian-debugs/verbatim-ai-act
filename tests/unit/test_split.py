@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from verbatim.evaluation.split import split, write_split
+from verbatim.evaluation.split import split, stratified_sample, write_extension, write_split
 from verbatim.evaluation.testset import GoldRef, Question, load_testset, save_testset
 
 
@@ -69,3 +69,52 @@ def test_write_split_never_overwrites(tmp_path: Path) -> None:
     with pytest.raises(FileExistsError):
         write_split(source, tmp_path, dev_size=15, seed=7)
     assert source.exists()
+
+
+def test_sample_takes_the_same_number_from_every_category() -> None:
+    sample = stratified_sample(_questions(), per_category=2, seed=3)
+    counts = {c: sum(q.category == c for q in sample) for c in {q.category for q in sample}}
+    assert len(counts) == 8 and set(counts.values()) == {2}
+    assert sample == stratified_sample(_questions(), per_category=2, seed=3)
+
+
+def test_sample_takes_everything_from_a_small_category() -> None:
+    questions = [q for q in _questions() if q.category != "dates"][:20]
+    only_one = [replace(questions[0], category="dates", id="x1")]
+    sample = stratified_sample(questions + only_one, per_category=2, seed=3)
+    assert sum(q.category == "dates" for q in sample) == 1
+
+
+def test_extension_adds_to_dev_and_writes_a_new_test_file_without_touching_test(
+    tmp_path: Path,
+) -> None:
+    old = _questions()
+    old_dev, old_test = old[:15], old[15:]
+    save_testset(tmp_path / "dev.jsonl", old_dev)
+    save_testset(tmp_path / "test.jsonl", old_test)
+    test_bytes = (tmp_path / "test.jsonl").read_bytes()
+    new = [replace(q, id=f"n{q.id}") for q in _questions()]
+    source = tmp_path / "pass1-v1.jsonl"
+    save_testset(source, new)
+
+    write_extension(source, tmp_path, dev_size=10, seed=7)
+
+    assert (tmp_path / "test.jsonl").read_bytes() == test_bytes
+    assert len(load_testset(tmp_path / "dev.jsonl")) == 25
+    added = load_testset(tmp_path / "test2.jsonl")
+    assert len(added) == 20
+    assert not source.exists()
+
+
+def test_extension_refuses_to_run_twice_or_to_reuse_ids(tmp_path: Path) -> None:
+    save_testset(tmp_path / "dev.jsonl", _questions()[:15])
+    save_testset(tmp_path / "test.jsonl", _questions()[15:])
+    source = tmp_path / "pass1-v1.jsonl"
+    save_testset(source, _questions())
+    with pytest.raises(ValueError, match="ids"):
+        write_extension(source, tmp_path, dev_size=10, seed=7)
+
+    save_testset(source, [replace(q, id=f"n{q.id}") for q in _questions()])
+    (tmp_path / "test2.jsonl").write_text("", encoding="utf-8")
+    with pytest.raises(FileExistsError):
+        write_extension(source, tmp_path, dev_size=10, seed=7)

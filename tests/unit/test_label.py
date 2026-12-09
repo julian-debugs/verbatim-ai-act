@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from verbatim.evaluation.label import label_pass1, label_pass2, parse_candidates
+from verbatim.evaluation.label import label_pass1, label_pass2, label_review, parse_candidates
 from verbatim.evaluation.testset import CATEGORIES, Corpus, GoldRef, load_testset
 
 ROOT = Path(__file__).parents[2]
@@ -209,3 +209,68 @@ def test_header_shows_progress_in_the_category(directory: Path) -> None:
     assert "definition: 0 of 2" in _run1(directory, "q")
     _run1(directory, *LABEL, "q")
     assert "definition: 1 of 2" in _run1(directory, "q")
+
+
+# --- Review of drafts ------------------------------------------------------------------------
+
+DRAFT = {
+    "id": "q017",
+    "question": 'How does the AI Act define "provider"?',
+    "category": "definition",
+    "answerable": True,
+    "as_of": "2026-11-27",
+    "gold_refs": [{"act": "ai-act", "ref": "Art. 3(3)"}],
+    "answer_points": ["A provider develops an AI system (Art. 3(3))."],
+    "optional_points": [],
+    "notes": "DRAFT: check the wording",
+    "source_text": "",
+}
+
+
+def _review(directory: Path, *answers: str) -> tuple[str, list[dict[str, Any]]]:
+    path = directory / "pass1-v1.jsonl"
+    output: list[str] = []
+    label_review(directory, CORPUS, _script(*answers), output.append, path.name)  # pyright: ignore[reportArgumentType]
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    return "\n".join(output), rows
+
+
+@pytest.fixture
+def drafts(tmp_path: Path) -> Path:
+    second = {**DRAFT, "id": "q018", "notes": "DRAFT: "}
+    done = {**DRAFT, "id": "q019", "notes": "reviewed already"}
+    lines = [json.dumps(d) for d in (DRAFT, second, done)]
+    (tmp_path / "pass1-v1.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return tmp_path
+
+
+def test_review_accepts_with_enter_and_removes_the_draft_marker(drafts: Path) -> None:
+    output, rows = _review(drafts, "", "")
+    assert [r["notes"] for r in rows] == ["check the wording", "", "reviewed already"]
+    assert "Art. 3(3)" in output
+    assert "A provider develops" in output
+
+
+def test_review_skips_questions_that_are_already_reviewed(drafts: Path) -> None:
+    output, _ = _review(drafts, "", "")
+    assert "q019" not in output
+
+
+def test_review_skip_and_quit_keep_the_draft_marker(drafts: Path) -> None:
+    _, rows = _review(drafts, "s", "q")
+    assert rows[0]["notes"].startswith("DRAFT")
+    assert rows[1]["notes"].startswith("DRAFT")
+
+
+def test_review_edit_asks_for_the_labels_and_keeps_values_on_enter(drafts: Path) -> None:
+    # e = edit, then keep every value (category, date, refs, points, optional), note, save.
+    _, rows = _review(drafts, "e", "", "", "", "", "", "Better note", "", "q")
+    assert rows[0]["notes"] == "Better note"
+    assert rows[0]["answer_points"] == DRAFT["answer_points"]
+
+
+def test_review_drop_removes_the_question_and_records_the_reason(drafts: Path) -> None:
+    _, rows = _review(drafts, "d", "Unclear", "q")
+    assert [r["id"] for r in rows] == ["q018", "q019"]
+    dropped = (drafts / "dropped.md").read_text(encoding="utf-8")
+    assert "q017" in dropped and "Unclear" in dropped

@@ -159,3 +159,12 @@ def blank_template(questions: list[Question], seed: int) -> list[dict[str, Any]]
     ]
     random.Random(seed).shuffle(template)
     return template
+
+
+def restrict(first: list[Question], second: list[Question]) -> list[Question]:
+    """The questions of `first` that `second` also labelled, for a second pass on a sample."""
+    ids = {q.id for q in second}
+    unknown = ids - {q.id for q in first}
+    if unknown:
+        raise ValueError(f"the sample has ids that are not in the first pass: {sorted(unknown)}")
+    return [q for q in first if q.id in ids]

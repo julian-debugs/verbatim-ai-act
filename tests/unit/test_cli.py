@@ -69,3 +69,21 @@ def test_template_agreement_and_split(tmp_path: Path) -> None:
     assert (tmp_path / "dev.jsonl").exists() and (tmp_path / "test.jsonl").exists()
     _write(reconciled, rows)
     assert cli.main(["split", str(reconciled), str(tmp_path)]) == 1
+
+
+def test_sample_agreement_and_extension(tmp_path: Path) -> None:
+    first, sample = tmp_path / "pass1-v1.jsonl", tmp_path / "sample2.jsonl"
+    rows = [_row(f"n{i:02d}", "Art. 5") for i in range(20)]
+    _write(first, rows)
+    assert cli.main(["template", "--sample", str(first), str(sample)]) == 0
+    assert len(sample.read_text().splitlines()) == 2  # one category, two questions
+    _write(sample, [r for r in rows if r["id"] in sample.read_text()])
+    report = tmp_path / "agreement-v2.md"
+    assert cli.main(["agreement", "--subset", str(first), str(sample), str(report)]) == 0
+    with pytest.raises(ValueError, match="same question ids"):
+        cli.main(["agreement", str(first), str(sample), str(report)])  # needs --subset
+
+    _write(tmp_path / "dev.jsonl", [_row("q01", "Art. 5")])
+    _write(tmp_path / "test.jsonl", [_row("q02", "Art. 5")])
+    assert cli.main(["extend", str(first), str(tmp_path)]) == 0
+    assert (tmp_path / "test2.jsonl").exists() and not first.exists()

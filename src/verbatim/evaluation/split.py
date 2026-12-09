@@ -59,3 +59,38 @@ def write_split(source: Path, out_dir: Path, dev_size: int, seed: int) -> None:
     save_testset(dev_path, dev)
     save_testset(test_path, test)
     source.unlink()
+
+
+def stratified_sample(questions: list[Question], per_category: int, seed: int) -> list[Question]:
+    """Up to `per_category` questions of every category, in the original order."""
+    rng = random.Random(seed)
+    groups: dict[str, list[Question]] = defaultdict(list)
+    for q in questions:
+        groups[q.category].append(q)
+    chosen: set[str] = set()
+    for category in sorted(groups):
+        members = groups[category][:]
+        rng.shuffle(members)
+        chosen.update(q.id for q in members[:per_category])
+    return [q for q in questions if q.id in chosen]
+
+
+def write_extension(source: Path, out_dir: Path, dev_size: int, seed: int) -> None:
+    """Split the reviewed new questions: some join dev.jsonl, the rest go to test2.jsonl.
+
+    `test.jsonl` is never opened for writing. The new test questions live in their own file.
+    Like `write_split`, this runs once and consumes `source`.
+    """
+    dev_path, test_path = out_dir / "dev.jsonl", out_dir / "test.jsonl"
+    extra_path = out_dir / "test2.jsonl"
+    if extra_path.exists():
+        raise FileExistsError(f"{extra_path} exists. The extension is written once.")
+    new = load_testset(source)
+    old = load_testset(dev_path) + load_testset(test_path)
+    clash = {q.id for q in new} & {q.id for q in old}
+    if clash:
+        raise ValueError(f"ids already used in the existing split: {sorted(clash)}")
+    dev, test = split(new, dev_size, seed)
+    save_testset(dev_path, load_testset(dev_path) + dev)
+    save_testset(extra_path, test)
+    source.unlink()

@@ -1,5 +1,5 @@
 .PHONY: install lint format typecheck unit test fetch corpus \
-	check-testset lookup label pass2-template agreement split eval-retrieval ask answers ask-agent agent-eval
+	check-testset lookup label pass2-template agreement split extend sample-template sample-agreement eval-retrieval ask answers ask-agent agent-eval
 
 install: ## Create .venv from uv.lock and install git hooks
 	uv sync --locked
@@ -38,8 +38,8 @@ check-testset: ## Validate the split, or one file: make check-testset [FILE=eval
 lookup: ## Show the text of a reference: make lookup ACT=ai-act REF="Art. 6(2)" [AS_OF=2026-11-27]
 	$(EVAL) lookup $(ACT) "$(REF)" $(if $(AS_OF),--as-of $(AS_OF))
 
-label: ## Label questions in the terminal: make label [PASS=2] [ID=q005] [NEW=1]
-	$(EVAL) label --pass $(or $(PASS),1) $(if $(ID),--id $(ID)) $(if $(NEW),--new)
+label: ## Label questions in the terminal: make label [PASS=2 [FILE=sample2.jsonl]] [ID=q005] [NEW=1] [REVIEW=pass1-v1.jsonl]
+	$(EVAL) label --pass $(or $(PASS),1) $(if $(ID),--id $(ID)) $(if $(NEW),--new) $(if $(REVIEW),--review $(REVIEW)) $(if $(FILE),--file $(FILE))
 
 pass2-template: ## Write the blind template for the second labelling pass
 	$(EVAL) template $(LABELING)/pass1.jsonl $(LABELING)/pass2.jsonl
@@ -49,6 +49,15 @@ agreement: ## Measure agreement between pass 1 and pass 2
 
 split: ## Split the reconciled set into dev.jsonl and test.jsonl (runs once)
 	$(EVAL) split $(LABELING)/reconciled.jsonl $(TESTSET)
+
+sample-template: ## Blind template for a sample of the reviewed new questions (phase 6)
+	$(EVAL) template --sample $(LABELING)/pass1-v1.jsonl $(LABELING)/sample2.jsonl
+
+sample-agreement: ## Agreement between the reviewed new questions and the blind sample
+	$(EVAL) agreement --subset $(LABELING)/pass1-v1.jsonl $(LABELING)/sample2.jsonl $(LABELING)/agreement-v2.md
+
+extend: ## Add the reviewed new questions to dev.jsonl and test2.jsonl (runs once)
+	$(EVAL) extend $(LABELING)/pass1-v1.jsonl $(TESTSET)
 
 # --- Retrieval evaluation ----------------------------------------------------------------------
 eval-retrieval: ## Run the retrieval variants on the dev split, write eval/runs and docs/results.md

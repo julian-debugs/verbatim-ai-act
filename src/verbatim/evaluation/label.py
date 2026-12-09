@@ -11,7 +11,7 @@ import json
 import os
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from verbatim.evaluation.testset import (
@@ -368,10 +368,16 @@ def _is_labelled(row: object) -> Question | None:
 
 
 def label_pass2(
-    directory: Path, corpus: Corpus, ask: Ask, say: Say, *, question_id: str | None = None
+    directory: Path,
+    corpus: Corpus,
+    ask: Ask,
+    say: Say,
+    *,
+    question_id: str | None = None,
+    name: str = "pass2.jsonl",
 ) -> None:
     """Label the blind template. This never opens pass 1 or the candidate list."""
-    path = directory / "pass2.jsonl"
+    path = directory / name
 
     def run() -> None:
         if not path.exists():
@@ -397,5 +403,82 @@ def label_pass2(
             say(f"Saved {q.id}.")
         if not question_id:
             say("\nNo more open questions.")
+
+    _until_stopped(say, run)
+
+
+# --- Review of drafts ----------------------------------------------------------------------
+
+DRAFT_MARK = "DRAFT:"
+
+
+def _is_draft(q: Question) -> bool:
+    return q.notes.startswith(DRAFT_MARK)
+
+
+def _without_mark(q: Question) -> Question:
+    return replace(q, notes=q.notes.removeprefix(DRAFT_MARK).strip())
+
+
+def _remove_line(path: Path, index: int) -> None:
+    lines = _read_lines(path)
+    del lines[index]
+    _write_atomically(path, "".join(item + "\n" for item in lines))
+
+
+def label_review(directory: Path, corpus: Corpus, ask: Ask, say: Say, name: str) -> None:
+    """Go through drafted questions (notes start with "DRAFT:") and confirm, edit or drop them.
+
+    The drafts were written from the legal text by a language model. A question counts as
+    reviewed once the maintainer has accepted or edited it, which removes the marker.
+    """
+    path = directory / name
+    dropped_path = directory / "dropped.md"
+
+    def run() -> None:
+        total = len(load_testset(path))
+        index = 0
+        while index < len(load_testset(path)):
+            questions = load_testset(path)
+            q = questions[index]
+            if not _is_draft(q):
+                index += 1
+                continue
+            open_drafts = sum(_is_draft(x) for x in questions)
+            say(f"\n{q.id}  {q.category}  as of {q.as_of}  ({open_drafts} drafts left of {total})")
+            say(q.question)
+            for ref in q.gold_refs:
+                _show_text(say, corpus, ref, q.as_of)
+            say("Required points:")
+            for point in q.answer_points or ("(none, not answerable)",):
+                say(f"  - {point}")
+            for point in q.optional_points:
+                say(f"  - optional: {point}")
+            if note := q.notes.removeprefix(DRAFT_MARK).strip():
+                say(f"Note: {note}")
+            choice = ask("[Enter] accept  [e] edit  [d] drop  [s] skip  [q] quit: ")
+            choice = choice.strip().lower()
+            if choice == "q":
+                return
+            if choice == "s" or choice not in ("", "e", "d"):
+                index += 1
+                continue
+            if choice == "d":
+                reason = ask("Reason for dropping (empty: cancel): ").strip()
+                if reason:
+                    _add_dropped(dropped_path, q.id, q.question, reason)
+                    _remove_line(path, index)
+                else:
+                    index += 1
+                continue
+            reviewed = _without_mark(q)
+            if choice == "e":
+                reviewed = _ask_labels(
+                    ask, say, corpus, q.id, q.question, q.source_text, None, old=reviewed
+                )
+            _save_line(path, reviewed, index)
+            say(f"Saved {q.id}.")
+            index += 1
+        say("\nNo more drafts.")
 
     _until_stopped(say, run)

@@ -8,6 +8,7 @@ from verbatim.evaluation.agreement import (
     compare,
     jaccard,
     render_markdown,
+    restrict,
 )
 from verbatim.evaluation.testset import GoldRef, Question
 
@@ -98,3 +99,14 @@ def test_blank_template_keeps_only_id_and_question_in_a_fixed_shuffled_order() -
         "notes": "",
         "source_text": "",
     }
+
+
+def test_restrict_keeps_only_the_questions_of_the_sample() -> None:
+    first = [_q("q1"), _q("q2"), _q("q3")]
+    second = [_q("q3"), _q("q1")]
+    assert [q.id for q in restrict(first, second)] == ["q1", "q3"]
+
+
+def test_restrict_refuses_a_sample_with_unknown_ids() -> None:
+    with pytest.raises(ValueError, match="q9"):
+        restrict([_q("q1")], [_q("q9")])
