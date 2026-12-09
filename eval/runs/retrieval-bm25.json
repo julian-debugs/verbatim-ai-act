@@ -35,10 +35,10 @@
    "category": "fact_lookup",
    "metrics": {
     "recall@1": 0.0,
-    "recall@5": 0.0,
-    "recall@10": 0.0,
-    "mrr@10": 0.0,
-    "ndcg@10": 0.0
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "mrr@10": 0.2,
+    "ndcg@10": 0.23719771276929622
    },
    "ms": 2.5,
    "ranking": [
@@ -46,12 +46,12 @@
     "ai-act Art. 79(5)",
     "ai-act Art. 5(8)",
     "ai-act Recital 26",
+    "ai-act Art. 5(1)(g)",
     "ai-act Art. 5(4)",
-    "ai-act Art. 5(7)",
-    "ai-act Art. 100(2)",
-    "ai-act Art. 5(5)",
-    "ai-act Art. 5(1a)",
-    "ai-act Art. 99(3)"
+    "ai-act Art. 5(1)(e)",
+    "ai-act Art. 5(1)(bb)",
+    "ai-act Art. 5(1)(d)",
+    "ai-act Art. 5(7)"
    ]
   },
   {
@@ -59,23 +59,23 @@
    "category": "definition",
    "metrics": {
     "recall@1": 0.0,
-    "recall@5": 1.0,
+    "recall@5": 0.0,
     "recall@10": 1.0,
-    "mrr@10": 0.2,
-    "ndcg@10": 0.38685280723454163
+    "mrr@10": 0.16666666666666666,
+    "ndcg@10": 0.3562071871080222
    },
    "ms": 1.7,
    "ranking": [
     "ai-act Recital 93",
+    "ai-act Annex IV, point 2(c)",
     "ai-act Art. 2(12)",
-    "ai-act Recital 71",
     "ai-act Art. 5(1b)",
+    "ai-act Recital 71",
     "ai-act Art. 3(1)",
+    "ai-act Annex IV, point 2(a)",
     "ai-act Art. 3(57)",
     "ai-act Art. 80(4)",
-    "ai-act Art. 79(5)",
-    "ai-act Recital 73",
-    "ai-act Art. 6(3)"
+    "ai-act Art. 79(5)"
    ]
   },
   {
@@ -88,7 +88,7 @@
     "mrr@10": 0.3333333333333333,
     "ndcg@10": 0.5
    },
-   "ms": 2.3,
+   "ms": 2.5,
    "ranking": [
     "ai-act Art. 5(8)",
     "ai-act Recital 179",
@@ -96,8 +96,8 @@
     "ai-act Recital 46",
     "ai-act Art. 41(5)",
     "ai-act Art. 108(5)",
-    "ai-act Recital 97",
     "ai-act Recital 23",
+    "ai-act Recital 97",
     "ai-act Art. 70(5)",
     "ai-act Art. 98(2)"
    ]
@@ -112,18 +112,18 @@
     "mrr@10": 0.0,
     "ndcg@10": 0.0
    },
-   "ms": 3.5,
+   "ms": 2.8,
    "ranking": [
+    "ai-act Art. 17(1)(j)",
     "ai-act Art. 23(2)",
     "ai-act Art. 11(1)",
     "ai-act Recital 53",
     "ai-act Art. 6(3)",
     "ai-act Art. 27(1)",
+    "ai-act Art. 48(2)",
     "ai-act Recital 96",
     "ai-act Recital 72",
-    "ai-act Art. 48(2)",
-    "ai-act Art. 20(1)",
-    "ai-act Art. 74(13)"
+    "ai-act Art. 20(1)"
    ]
   },
   {
@@ -136,18 +136,18 @@
     "mrr@10": 1.0,
     "ndcg@10": 0.3903800499921017
    },
-   "ms": 3.5,
+   "ms": 3.3,
    "ranking": [
     "ai-act Art. 4a(1)",
     "ai-act Art. 3(37)",
-    "gdpr Art. 9(3)",
     "ai-act Art. 4a(2)",
+    "gdpr Art. 9(3)",
+    "ai-act Art. 7(2)(c)",
     "gdpr Recital 97",
     "ai-act Recital 70",
+    "gdpr Art. 9(2)(e)",
     "gdpr Art. 6(4)",
-    "gdpr Art. 22(4)",
-    "gdpr Art. 9(4)",
-    "gdpr Art. 30(5)"
+    "gdpr Art. 22(4)"
    ]
   },
   {
@@ -160,7 +160,7 @@
     "mrr@10": 0.0,
     "ndcg@10": 0.0
    },
-   "ms": 2.2,
+   "ms": 2.0,
    "ranking": [
     "gdpr Art. 94(1)",
     "gdpr Art. 96",
@@ -168,10 +168,10 @@
     "gdpr Recital 171",
     "gdpr Art. 46(5)",
     "gdpr Art. 45(9)",
-    "gdpr Art. 13(3)",
+    "ai-act Annex IV, point 2(a)",
     "ai-act Recital 180",
-    "gdpr Art. 14(4)",
-    "ai-act Art. 36(7)"
+    "gdpr Art. 13(3)",
+    "gdpr Art. 14(4)"
    ]
   },
   {
@@ -184,15 +184,15 @@
     "mrr@10": 0.0,
     "ndcg@10": 0.0
    },
-   "ms": 1.9,
+   "ms": 1.4,
    "ranking": [
     "ai-act Annex XI, Section 1, point 2",
     "ai-act Art. 67(7)",
     "ai-act Recital 111",
-    "gdpr Art. 88(1)",
     "ai-act Art. 52(5)",
     "ai-act Art. 3(63)",
     "ai-act Art. 92(7)",
+    "gdpr Art. 88(1)",
     "ai-act Recital 109",
     "gdpr Art. 34(4)",
     "ai-act Art. 111(3)"
