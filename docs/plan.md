@@ -232,6 +232,8 @@ Results on the 8 dev questions, `eval/runs/agent-dev.json` (one run of a small l
 
 **Done when** every variant appears with a number and an interval in one table and a page of error analysis sits next to it.
 
+Implementation notes. The phase lands in three pull requests (6a test set, 6b judge and metrics, 6c ablations, error analysis and report). The test set grows to 64 questions, six new per category, and not to 100: the maintainer reviews drafted labels and a blind second pass covers a sample of 16 (see the labelling guide). This keeps the effort small and makes the confidence intervals wider, so small differences between variants will often not be separable. `test.jsonl` stays as it is. The new questions join `dev.jsonl` (eight) and `test2.jsonl` (forty), and the cached smoke answers for the new dev questions are produced in 6c.
+
 **Key question.** What does a confidence interval at 100 questions say about a difference of three percentage points?
 
 ### Phase 7 Operations

@@ -82,7 +82,8 @@ whole file.
 
 ## Size
 
-Version 0 of the test set has 16 questions, two per category. Phase 6 expands it.
+Version 0 of the test set has 16 questions, two per category. Phase 6 adds 48 questions, six per
+category, for 64 in total. See "Expansion in phase 6" below.
 
 ## Labelling in the terminal
 
@@ -111,8 +112,37 @@ reference belongs to the AI Act, write `gdpr Art. 9` for the GDPR.
   for correct grammar.
 - After the first agreement report, one typo in pass 2 was corrected: the references of q016
   named the AI Act instead of the GDPR.
+- In phase 6, a language model drafted the references, answer points and as-of dates of the 48
+  new questions from the text of the corpus. The maintainer reviews every draft and is
+  responsible for the final version.
 - While reconciling, a language model compared both passes with the legal text, proposed a
   resolution and wording for the differences, and the maintainer decided.
+
+## Expansion in phase 6
+
+The 48 new questions were labelled differently from version 0, to keep the effort of the
+maintainer small. This is a deviation from the workflow below and limits what the agreement
+figure says.
+
+1. The candidates are in `labeling/candidates2.md` and the unused ones of `candidates.md`. A
+   language model picked 48 of them, six per category.
+2. A language model drafted references, answer points and as-of dates for all 48, reading the
+   text of every reference with `make lookup` and not from memory. The drafts are in
+   `labeling/pass1-v1.jsonl`. Each starts with the note "DRAFT:".
+3. The maintainer reviews every draft with `make label REVIEW=pass1-v1.jsonl`. Accepting or
+   editing a draft removes the marker. Dropped drafts go to `labeling/dropped.md`.
+4. After a break the maintainer labels a stratified sample, two questions per category, without
+   the drafts (`make sample-template`, then `make label PASS=2 FILE=sample2.jsonl`).
+   `make sample-agreement` measures the agreement on these 16 questions. This is the only
+   independent check of the new questions. Agreement on a drafted and then reviewed set shows
+   less than agreement between two independent passes, and the sample is small.
+5. `make extend` adds eight of the new questions (one per category) to `dev.jsonl` and writes
+   the other 40 to `test2.jsonl`. `test.jsonl` is not touched. The test split of the larger set
+   is `test.jsonl` and `test2.jsonl` together.
+
+Questions with an as-of date before 27 July 2026 are avoided. For those dates the retrieval index
+has no article chunks, only recitals (see `docs/plan.md`, phase 5), which would count a known
+limit as a retrieval miss.
 
 ## Workflow
 
