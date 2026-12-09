@@ -63,7 +63,8 @@ def select_documents(documents: Iterable[Document], as_of: str) -> list[Document
     return selected
 
 
-def _render(blocks: Iterable[Block]) -> str:
+def render_blocks(blocks: Iterable[Block]) -> str:
+    """The blocks as lines, each with its label such as (1)(a)."""
     lines: list[str] = []
     for block in blocks:
         label = "".join(f"({p})" for p in block.path)
@@ -98,7 +99,7 @@ def _split(
     max_words: int,
 ) -> Iterable[Chunk]:
     """One chunk for `blocks`, or the chunks of its parts if it is too long."""
-    text = _render(blocks)
+    text = render_blocks(blocks)
     parts: dict[tuple[str, ...], list[Block]] = {}
     for block in blocks:
         if len(block.path) > len(key):

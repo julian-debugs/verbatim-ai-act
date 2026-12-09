@@ -212,6 +212,11 @@ class Corpus:
             return None
         return max(candidates, key=lambda v: (v.doc.version_date, v.doc.status == "consolidated"))
 
+    def document(self, ref: GoldRef, as_of: str) -> Document | None:
+        """The document `ref` is read from on `as_of`, or None if there is none."""
+        version = self._version(ref, as_of)
+        return version.doc if version else None
+
     def spelling(self, ref: GoldRef, as_of: str) -> GoldRef:
         """`ref` as the corpus writes it, ignoring case and repeated spaces.
 

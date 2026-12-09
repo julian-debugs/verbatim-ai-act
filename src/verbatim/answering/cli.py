@@ -17,6 +17,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from verbatim.answering.pipeline import SOURCES, Answer, answer_question, render
+from verbatim.answering.search import build_retriever
 from verbatim.config import ConfigError, load_providers
 from verbatim.evaluation.retrieval_eval import corpus_versions
 from verbatim.evaluation.testset import Corpus, load_testset
@@ -25,28 +26,16 @@ from verbatim.llm.cache import DiskCache
 from verbatim.llm.client import ProviderError
 from verbatim.llm.fallback import FallbackChain
 from verbatim.retrieval.base import Retriever
-from verbatim.retrieval.bm25 import BM25
-from verbatim.retrieval.chunking import build_chunks
-from verbatim.retrieval.dense import Dense
 from verbatim.retrieval.embedding import (
     EMBEDDING_MODEL,
     RERANKER_MODEL,
-    FastEmbedder,
-    FastEmbedScorer,
 )
-from verbatim.retrieval.hybrid import Hybrid, Reranked
 
 PROCESSED = Path("data/processed")
 DEV = Path("eval/testset/dev.jsonl")
 RUN = Path("eval/runs/answers-dev.json")
 DEV_CACHE = Path("eval/runs/cache")  # committed, so a run can be replayed without a model
 ASK_CACHE = Path(".cache/answers")  # ignored by git: own questions stay on this machine
-
-
-def _retriever(documents: list[Document], as_of: str) -> Retriever:
-    """V4, the variant that did best on the dev questions."""
-    chunks = build_chunks(documents, as_of)
-    return Reranked(Hybrid([BM25(chunks), Dense(chunks, FastEmbedder())]), FastEmbedScorer())
 
 
 def summarise(answers: list[Answer]) -> dict[str, int]:
@@ -67,7 +56,7 @@ def _run(documents: list[Document], corpus: Corpus, model: FallbackChain) -> Non
     questions = load_testset(DEV)
     for q in questions:
         if q.as_of not in retrievers:
-            retrievers[q.as_of] = _retriever(documents, q.as_of)
+            retrievers[q.as_of] = build_retriever(documents, q.as_of)
         start = time.perf_counter()
         answer = answer_question(q.question, q.as_of, retrievers[q.as_of], model, corpus)
         seconds = round(time.perf_counter() - start, 1)
@@ -109,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "run":
             _run(documents, corpus, model)
         else:
-            retriever = _retriever(documents, args.as_of)
+            retriever = build_retriever(documents, args.as_of)
             print(render(answer_question(args.question, args.as_of, retriever, model, corpus)))
     except (ConfigError, ProviderError) as error:
         print(error, file=sys.stderr)
